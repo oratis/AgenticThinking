@@ -11,7 +11,7 @@
 - [演示稿](GTM101-EP1-增长第一性原理.pptx) 共 20 页（含封面），用 Keynote 或 PowerPoint 直接打开。每一页的文字、线条和图形都是原生对象，可以逐个选中修改。在 Keynote 里另存一次即得到 `.key` 文件。
 - [离线预览](GTM101-EP1-增长第一性原理.html) 用浏览器打开，左右方向键翻页，N 显示备注，R 切换连续阅读。
 - [逐页讲稿](GTM101-EP1-增长第一性原理.md) 与演示稿的演讲者备注一致。页面上只留关键词，展开的内容都在这里。
-- [公众号文章](wechat/GTM101-EP1-wechat.md) 正文约 4500 字，配图是演示稿的浅色版本。发布说明见 [wechat/README.md](wechat/README.md)。
+- [公众号文章](wechat/GTM101-EP1-wechat.md) 极客加《穷查理宝典》的写法，把课程拆成 17 个思维模型，约 4700 字。配图是演示稿的浅色版本和工程师笔记本风格的插画，发布说明见 [wechat/README.md](wechat/README.md)。
 
 风格沿用 Agentic Thinking EP06 Hype Circle：深色底，字少，每页一个观点，用图形表达。右上角的四段进度条标出当前所在的部分：原理、链路、打法、基建。字体使用 macOS 自带的 PingFang SC。
 
@@ -28,7 +28,7 @@ cd src && npm install && npm run build
 - `deck/part2.mjs` 第 10–19 页：转化、交付、市场、手段、基建与结尾
 - `deck/build.mjs` 构建入口。加 `--qa <目录>` 会额外输出逐页 HTML 和单页演示稿，便于截图检查版面；加 `--figures <目录>` 输出浅色版逐页 HTML
 
-公众号配图由演示稿导出，演示稿改动后运行一次即可更新 `wechat/images`（需要 Chrome）：
+公众号的图表和结尾的迷宫（`src/maze.mjs`）由代码导出，演示稿改动后运行一次即可更新 `wechat/images`（需要 Chrome）。i1–i5 插画是 AI 生成的，提示词见 `wechat/prompts.md`。
 
 ```sh
 zsh src/figures.sh
