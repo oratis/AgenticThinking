@@ -27,7 +27,7 @@
 
 从 ChatGPT 时刻和 Gartner Hype Cycle 出发：我们正站在期望膨胀的顶点，中国开源 AI 正在缩短这个阶段。低谷期只有坚持改进产品、把毛利当生命线的团队能活下来，后半场讨论产品、毛利、AI native 组织与个人怎么做。全套 25 页（含封面）以图形表达为主，要讲的话保存在演讲者备注。
 
-[下载可编辑演示稿（Keynote / PowerPoint 均可打开）](EP6%20Hype%20Circle/EP6-Hype-Circle.pptx) · [离线预览](EP6%20Hype%20Circle/EP6-Hype-Circle.html) · [报刊文章](EP6%20Hype%20Circle/Hype-Circle-article.md) · [逐页讲稿](EP6%20Hype%20Circle/EP6-Hype-Circle.md) · [分享海报](EP6%20Hype%20Circle/cover.jpg)
+[下载可编辑演示稿（Keynote / PowerPoint 均可打开）](EP6%20Hype%20Circle/EP6-Hype-Circle.pptx) · [离线预览](EP6%20Hype%20Circle/EP6-Hype-Circle.html) · [报刊文章](EP6%20Hype%20Circle/Hype-Circle-article.md) · [公众号文章](EP6%20Hype%20Circle/wechat/Hype-Circle-wechat.md) · [逐页讲稿](EP6%20Hype%20Circle/EP6-Hype-Circle.md) · [分享海报](EP6%20Hype%20Circle/cover.jpg)
 
 <br clear="right"/>
 

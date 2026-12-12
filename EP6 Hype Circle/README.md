@@ -12,6 +12,7 @@
 - [离线预览](EP6-Hype-Circle.html) 用浏览器打开，左右方向键翻页，N 显示备注，R 切换连续阅读。
 - [逐页讲稿](EP6-Hype-Circle.md) 与演示稿的演讲者备注一致，页面上只留关键词，展开的内容都在这里。
 - [独立文章](Hype-Circle-article.md) 是上一版演示稿配套的报刊文章，尚未随本版更新。
+- [公众号文章](wechat/Hype-Circle-wechat.md) 按本版讲稿写成，配图 12 张，发布说明见 [wechat/README.md](wechat/README.md)。
 - [JPG 海报](cover.jpg) 和 [PNG 海报](cover.png)。
 
 字体使用 macOS 自带的 PingFang SC 和 Baskerville。第 1 页的 Gartner Hype Cycle for Agentic AI（2026 年 4 月）是按原图重绘的可编辑版本，原图保存在 [src/deck](src/deck/gartner-agentic-ai-2026.png)。
