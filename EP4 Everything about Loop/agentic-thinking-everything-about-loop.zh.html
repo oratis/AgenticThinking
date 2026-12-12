@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic Thinking · Everything about Loop · Oratis</title>
+<!--
+  ============================================================
+  Agentic Thinking — Everything about Loop（分享材料 · 分享人 Oratis）
+  形态同源：docs/sales/loopback-pitch-deck.zh.html（自包含单文件 deck）。
+  自包含单文件：零外部依赖，可直接浏览器打开 / 转发 / 打印成 PDF。
+  设计语言唯一权威：docs/06-design-system/01-design-language.md
+  下方 :root token 与品牌 ↺ 路径均「同步自」base.css / docs/brand/，
+  为可移植性内联（非 fork 颜色，勿擅改；改 token 请回源头对齐）。
+  双色铁律：信号绿 #a3e635 = 人类操作 · 电光青 #56c7f5 = AI/loop/机器。
+  叙事线：三类用户 → 三个机会 → Loop 图谱（目标/认知/行动/结果/反馈）
+  → Introducing Loopback → CTA。
+  导航：← → / Space 翻页 · Home/End 首末 · F 全屏 · P 打印(PDF) · 点击前进。
+  ============================================================
+-->
+<style>
+:root{
+  /* canvas & surfaces — synced from base.css */
+  --bg:#08090b; --surface:#0f1116; --raised:#161a21; --panel:#0b0d11;
+  --line:#1c2028; --line2:#2a2f3a; --track:#20242c;
+  --ink:#e9ebef; --mut:#8b93a1; --dim:#5c6472;
+  /* accents — human(green) vs machine(cyan) */
+  --signal:#a3e635; --signalHi:#bef264; --signalDim:#3f4d1a;
+  --ai:#56c7f5; --aiDim:#163947;
+  --ok:#3fb950; --warn:#d6a531; --bad:#f3635c;
+  --free:#8b93a1; --pro:#56c7f5; --max:#b18cff; --ent:#d6a531;
+  --viz1:#56c7f5; --viz2:#b18cff; --viz3:#3fb950; --viz4:#d6a531; --viz5:#8b93a1;
+  --r:5px; --r2:8px; --r3:11px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{height:100%}
+body{margin:0;background:#050608;color:var(--ink);font-family:var(--sans);overflow:hidden}
+.tnum{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+
+/* ── deck / fullscreen stage ─────────────────────────────── */
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:#050608 radial-gradient(1100px 600px at 100% -10%,#0d1014,transparent) no-repeat;}
+.stage{position:absolute;top:50%;left:50%;width:1280px;height:720px;transform-origin:center center;
+  background:var(--bg);border-radius:12px;border:1px solid var(--line2);overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,.6);font:15px/1.55 var(--sans)}
+
+/* ── slide ───────────────────────────────────────────────── */
+.slide{position:absolute;inset:0;padding:52px 66px 50px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease;
+  background-image:radial-gradient(820px 420px at 90% -12%,#0d1117,transparent);}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.pad0{padding:0}
+
+/* slide head */
+.eyebrow{font:700 13px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.eyebrow b{color:var(--ai);font-weight:700}
+.eyebrow .gb{color:var(--signal)}
+h1.st{font-size:47px;line-height:1.12;margin:0;font-weight:800;letter-spacing:-.02em;max-width:1090px}
+h1.st.sm{font-size:41px}
+.st .g{color:var(--signal)} .st .c{color:var(--ai)}
+.sub{font-size:17px;line-height:1.65;color:var(--mut);max-width:990px;margin-top:15px}
+.sub b{color:var(--ink);font-weight:600}
+.shead{flex:0 0 auto}
+.sbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.sbody.top{justify-content:flex-start}
+
+/* generic atoms (synced from base.css) */
+.badge{display:inline-flex;align-items:center;gap:6px;font:700 12.5px/1 var(--mono);letter-spacing:.05em;
+  text-transform:uppercase;padding:7px 11px;border-radius:var(--r);border:1px solid var(--line2);color:var(--mut)}
+.badge.signal{color:var(--signal);border-color:var(--signalDim);background:rgba(163,230,53,.07)}
+.badge.ai{color:var(--ai);border-color:var(--aiDim);background:rgba(86,199,245,.07)}
+.tag{display:inline-block;font:700 11.5px/1.5 var(--mono);padding:4px 9px;border-radius:4px;letter-spacing:.04em;
+  text-transform:uppercase;background:var(--raised);color:var(--mut);border:1px solid var(--line)}
+.tag.signal{background:rgba(163,230,53,.08);color:var(--signal);border-color:var(--signalDim)}
+.tag.ai{background:rgba(86,199,245,.08);color:var(--ai);border-color:var(--aiDim)}
+.tag.ok{background:rgba(63,185,80,.1);color:var(--ok);border-color:rgba(63,185,80,.3)}
+.tag.warn{background:rgba(214,165,49,.1);color:var(--warn);border-color:rgba(214,165,49,.3)}
+.tag.bad{background:rgba(243,99,92,.1);color:var(--bad);border-color:rgba(243,99,92,.3)}
+.chip{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 var(--mono);padding:9px 14px;border-radius:var(--r);
+  background:var(--surface);border:1px solid var(--line);color:var(--mut);letter-spacing:.02em;text-transform:uppercase}
+.chip.on{border-color:var(--signalDim);color:var(--signal);background:rgba(163,230,53,.06)}
+.chip.ai{border-color:var(--aiDim);color:var(--ai);background:rgba(86,199,245,.05)}
+.dot{display:inline-flex;align-items:center;gap:8px;font:600 12.5px/1 var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.dot:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.dot.ok:before{background:var(--ok);box-shadow:0 0 6px rgba(63,185,80,.5)}
+.dot.ai:before{background:var(--ai);box-shadow:0 0 6px rgba(86,199,245,.5)}
+.dot.sig:before{background:var(--signal);box-shadow:0 0 6px rgba(163,230,53,.5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center;padding:13px 22px;
+  border-radius:var(--r);font:700 15.5px/1 var(--sans);border:1px solid transparent}
+.btn.pri{background:var(--signal);color:#0a0d04;border-color:var(--signal)}
+.btn.ai{background:rgba(86,199,245,.08);color:var(--ai);border-color:var(--aiDim)}
+.btn.ghost{background:transparent;border-color:var(--line2);color:var(--mut)}
+.kbd{font:600 11px/1 var(--mono);color:var(--mut);background:var(--surface);border:1px solid var(--line2);
+  border-bottom-width:2px;border-radius:4px;padding:4px 7px;letter-spacing:.03em}
+.banner{border-radius:var(--r2);padding:15px 18px;font-size:15px;border:1px solid var(--line);
+  border-left-width:3px;display:flex;gap:10px;align-items:flex-start;background:var(--surface);color:var(--mut)}
+.banner b{color:var(--ink)}
+.banner.info{border-left-color:var(--ai);background:rgba(86,199,245,.05)}
+.banner.sig{border-left-color:var(--signal);background:rgba(163,230,53,.05)}
+.banner.warn{border-left-color:var(--warn);background:rgba(214,165,49,.05)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:13px 15px;min-width:0}
+.kpi .lab{font:600 10px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.kpi .val{font:800 25px/1.05 var(--mono);font-variant-numeric:tabular-nums;margin-top:7px;color:var(--ink)}
+.kpi .val small{font-size:11px;color:var(--mut);font-weight:500}
+.kpi .val.ai{color:var(--ai)} .kpi .val .up{color:var(--signal)}
+
+/* terminal + diff (synced) */
+.term{background:#070809;border:1px solid var(--line2);border-radius:var(--r2);overflow:hidden}
+.termbar{height:36px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;padding:0 14px;
+  font:600 12px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.termbar .sig{width:7px;height:7px;border-radius:50%;background:var(--ai);flex:0 0 7px}
+.termbody{padding:16px 18px;font:14.5px/1.8 var(--mono);color:#cbd3df;white-space:pre-wrap}
+.termline{display:block}
+.prompt{color:var(--signal)} .prompt:before{content:"▸ "}
+.out{color:var(--mut)} .out.ai{color:var(--ai)} .out b{color:var(--ink)}
+.out.ai b{color:var(--ai)}
+.cursor{display:inline-block;width:9px;height:17px;background:var(--signal);vertical-align:text-bottom;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.diff{background:#070809;border:1px solid var(--line2);border-radius:var(--r2);padding:14px 16px;
+  font:13.5px/1.7 var(--mono);white-space:pre-wrap}
+.diff .add{color:#b6f26a;background:rgba(163,230,53,.07);display:block}
+.diff .del{color:#ff9b94;background:rgba(243,99,92,.07);display:block}
+.diff .ctx{color:var(--mut);display:block}
+.diff .hdr{color:var(--ai);display:block}
+
+/* loop steps (synced) */
+.loopstep{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
+.loopstep .ic{width:32px;height:32px;border-radius:var(--r);flex:0 0 32px;display:flex;align-items:center;justify-content:center;
+  font:700 14.5px/1 var(--mono);background:var(--surface);border:1px solid var(--line2);color:var(--dim)}
+.loopstep .ic.ok{background:rgba(163,230,53,.1);border-color:var(--signalDim);color:var(--signal)}
+.loopstep .ic.run{background:rgba(86,199,245,.1);border-color:var(--aiDim);color:var(--ai)}
+.loopstep .bd{flex:1;font-size:15px;color:var(--mut);line-height:1.55}
+.loopstep .bd .t{font-weight:700;font-size:16.5px;color:var(--ink)}
+.loopstep .bd .sub{font:500 12.5px/1.55 var(--mono);color:var(--dim);margin-top:4px}
+
+/* card */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:14px 15px}
+.card .hd{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;margin-bottom:8px}
+.card .hd .mono{font:600 10px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+
+/* ── layout helpers ──────────────────────────────────────── */
+.cols{display:grid;gap:20px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.gap8{gap:8px}.mt10{margin-top:10px}.mt14{margin-top:14px}.mt18{margin-top:18px}.mt22{margin-top:22px}
+.grow{flex:1;min-width:0}
+
+/* problem / generic feature tile */
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);padding:24px 26px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.tile .ic{font-size:32px;line-height:1}
+.tile .tt{font:800 20px/1.2 var(--sans);letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.tile .tt .en{font:600 10.5px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.tile .dd{font-size:14.5px;line-height:1.62;color:var(--mut)}
+.tile .dd b{color:var(--ink)}
+.tile.cyan{border-color:var(--aiDim)} .tile.green{border-color:var(--signalDim)}
+
+/* mode cards */
+.mode{border:1px solid var(--line);border-radius:var(--r3);padding:26px 28px;background:var(--surface);display:flex;flex-direction:column;min-height:0}
+.mode.op{border-color:var(--signalDim)} .mode.bd{border-color:var(--aiDim)}
+.mode .mh{display:flex;align-items:center;gap:12px;margin-bottom:7px}
+.mode .mh .ic{font-size:27px}
+.mode .mh .t{font:800 25px/1 var(--sans);letter-spacing:-.01em}
+.mode.op .mh .t{color:var(--signalHi)} .mode.bd .mh .t{color:var(--ai)}
+.mode .who{font:600 12px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:15px}
+.mode .desc{font-size:15px;line-height:1.65;color:var(--mut);margin-bottom:15px}
+.mode .desc b{color:var(--ink)}
+.mode ul{list-style:none;margin:0 0 14px;padding:0}
+.mode li{font-size:14.5px;color:var(--mut);margin:10px 0;padding-left:19px;position:relative;line-height:1.55}
+.mode.op li:before{content:"▸";position:absolute;left:0;color:var(--signal);font-family:var(--mono)}
+.mode.bd li:before{content:"▸";position:absolute;left:0;color:var(--ai);font-family:var(--mono)}
+.mode .ex{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:13px 16px;margin-top:auto}
+.mode .ex .lab{font:600 10.5px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.mode .ex .q{font:500 14px/1.55 var(--mono);color:var(--ink)}
+.mode.op .ex .q:before{content:"“";color:var(--signal)} .mode.op .ex .q:after{content:"”";color:var(--signal)}
+.mode.bd .ex .q:before{content:"“";color:var(--ai)} .mode.bd .ex .q:after{content:"”";color:var(--ai)}
+.elevator{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;
+  font:600 14.5px/1.6 var(--mono);color:var(--mut);background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r2);padding:15px 20px;text-align:center;flex-wrap:wrap}
+.elevator b.g{color:var(--signal)} .elevator b.c{color:var(--ai)} .elevator .ar{color:var(--dim)}
+
+/* architecture stack */
+.stack{display:flex;flex-direction:column;gap:10px}
+.layer{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:16px 20px}
+.layer .no{font:700 13px/1 var(--mono);color:var(--dim);flex:0 0 32px}
+.layer .nm{font:800 17.5px/1 var(--sans);flex:0 0 168px;letter-spacing:-.01em}
+.layer .nm .en{display:block;font:600 10px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-top:5px}
+.layer .ds{flex:1;font-size:14.5px;color:var(--mut);min-width:0;line-height:1.55}
+.layer .ds b{color:var(--ink)}
+.layer .rt{flex:0 0 auto}
+.layer.evolve{border-color:var(--aiDim);background:rgba(86,199,245,.05)}
+.layer.evolve .nm{color:var(--ai)}
+
+/* status-quo table */
+.sq{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6}
+.sq th{text-align:left;font:600 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:12px 12px;border-bottom:1px solid var(--line2)}
+.sq td{padding:18px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mut)}
+.sq td.who{color:var(--ink);font-weight:700;white-space:nowrap}
+.sq td .gap{color:var(--bad)}
+.sq td .opp{color:var(--signal);font-weight:700}
+.sq tr:last-child td{border-bottom:0}
+
+/* real-case flow (synced) */
+.feat{display:flex;align-items:center;gap:13px;background:rgba(86,199,245,.05);border:1px solid var(--aiDim);border-radius:var(--r2);padding:14px 17px}
+.feat .fi{font-size:24px;flex:0 0 auto}
+.feat .ft{font:700 15px/1.3 var(--sans);color:var(--ink)}
+.feat .fs{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.5}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:8px}
+.flow .ar{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:var(--dim);font:700 16px/1 var(--mono)}
+.fstep{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-top-width:3px;border-radius:var(--r3);padding:17px 17px;display:flex;flex-direction:column;gap:8px}
+.fstep.ai{border-top-color:var(--ai)}.fstep.human{border-top-color:var(--signal)}.fstep.eng{border-top-color:var(--line2)}
+.fstep .sn{font:700 10.5px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.fstep .st2{font:800 17px/1.2 var(--sans)}
+.fstep.ai .st2{color:var(--ai)}.fstep.human .st2{color:var(--signalHi)}
+.fstep .ac{font:600 11.5px/1.3 var(--mono);color:var(--mut)}
+.fstep .bd{font-size:13px;line-height:1.6;color:var(--mut)}
+.fstep .bd b{color:var(--ink)}
+.fstep .res{margin-top:auto;padding-top:6px;font:600 11.5px/1.35 var(--mono)}
+
+/* hero terminal width on cover */
+.heroterm{max-width:880px}
+
+/* cover lockup */
+.lockup{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.lockup .mk{width:54px;height:54px;border-radius:12px;background:linear-gradient(#b1ef45,#a3e635);display:flex;align-items:center;justify-content:center;flex:0 0 54px}
+.lockup .mk .lbmark{width:34px;height:34px;color:#0a0d04}
+.lockup .wm{font:800 30px/1 var(--sans);letter-spacing:-.02em}
+.lockup .pill{margin-left:6px}
+.lbmark{display:block}
+.legend{display:inline-flex;align-items:center;gap:14px;font:600 10.5px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+
+/* ── deck chrome ─────────────────────────────────────────── */
+.bar{position:fixed;top:0;left:0;height:3px;background:var(--signal);width:0;z-index:30;transition:width .25s ease;box-shadow:0 0 10px rgba(163,230,53,.5)}
+.chrome{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:14px;padding:0 18px;z-index:25;
+  font:600 11px/1 var(--mono);color:var(--dim);pointer-events:none}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--mut);text-transform:none}
+.chrome .brand .lbmark{width:15px;height:15px;color:var(--signal)}
+.chrome .legend{margin-left:4px}
+.chrome .spacer{flex:1}
+.chrome .hint{letter-spacing:.03em}
+.chrome .hint .kbd{pointer-events:none}
+.chrome .nav{display:flex;gap:7px;pointer-events:auto}
+.chrome .nav button{width:30px;height:28px;border-radius:var(--r);border:1px solid var(--line2);background:var(--surface);
+  color:var(--mut);font:700 13px/1 var(--mono);cursor:pointer}
+.chrome .nav button:hover{border-color:var(--signal);color:var(--signal)}
+.chrome .count{min-width:64px;text-align:right;color:var(--mut);letter-spacing:.05em}
+.chrome .count b{color:var(--signal)}
+
+/* ── print / PDF export ──────────────────────────────────── */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#08090b}
+  .deck{position:static;display:block;background:#08090b}
+  .bar,.chrome{display:none}
+  .stage{position:static;transform:none;top:auto;left:auto;width:1280px;height:auto;border:0;border-radius:0;box-shadow:none}
+  .slide{position:relative;inset:auto;opacity:1!important;visibility:visible!important;transform:none!important;
+    width:1280px;height:720px;page-break-after:always;break-after:page;border-bottom:1px solid var(--line)}
+}
+@media (max-width:480px){ .chrome .hint{display:none} }
+</style>
+</head>
+<body>
+
+<!-- inline brand mark (white→currentColor) so the deck is fully portable -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ulb" viewBox="32 32 960 960">
+    <path fill="currentColor" d="M64 682.666667a21.333333 21.333333 0 0 1-21.333333-21.333334V224a53.393333 53.393333 0 0 1 53.333333-53.333333h812.5l-48.92-48.913334a21.333333 21.333333 0 0 1 30.173333-30.173333l85.333334 85.333333a21.333333 21.333333 0 0 1 0 30.173334l-85.333334 85.333333a21.333333 21.333333 0 0 1-30.173333-30.173333l48.92-48.913334H96a10.666667 10.666667 0 0 0-10.666667 10.666667v437.333333a21.333333 21.333333 0 0 1-21.333333 21.333334z m100.42 249.753333a21.333333 21.333333 0 0 0 0-30.173333L115.5 853.333333H928a53.393333 53.393333 0 0 0 53.333333-53.333333V362.666667a21.333333 21.333333 0 0 0-42.666666 0v437.333333a10.666667 10.666667 0 0 1-10.666667 10.666667H115.5l48.92-48.913334a21.333333 21.333333 0 0 0-30.173333-30.173333l-85.333334 85.333333a21.333333 21.333333 0 0 0 0 30.173334l85.333334 85.333333a21.333333 21.333333 0 0 0 30.173333 0zM384 533.333333a21.333333 21.333333 0 1 1-21.333333-21.333333 21.333333 21.333333 0 0 1 21.333333 21.333333z m149.333333-21.333333a21.333333 21.333333 0 1 0 21.333334 21.333333 21.333333 21.333333 0 0 0-21.333334-21.333333z m170.666667 0a21.333333 21.333333 0 1 0 21.333333 21.333333 21.333333 21.333333 0 0 0-21.333333-21.333333z"/>
+  </symbol>
+</defs></svg>
+
+<div class="bar" id="bar"></div>
+
+<div class="deck" id="deck">
+  <div class="stage" id="stage">
+
+    <!-- ════════ 01 · COVER ════════ -->
+    <section class="slide" data-title="封面">
+      <div class="sbody top" style="justify-content:center">
+        <div class="eyebrow">// SHARING SESSION · 2026 · 分享人 <b>ORATIS</b></div>
+        <div class="lockup">
+          <span class="mk"><svg class="lbmark"><use href="#ulb"/></svg></span>
+          <span class="wm">Agentic Thinking</span>
+          <span class="badge ai pill">↺ everything about loop</span>
+        </div>
+        <h1 class="st" style="font-size:58px">Everything about <span class="c">Loop</span></h1>
+        <div class="sub" style="font-size:19px;max-width:900px">
+          从一句「<b>Agent 现在没法做了</b>」聊起 —— 三类用户、三个机会，
+          以及它们在底层共同指向的同一个答案：<b>Loop</b>。
+        </div>
+        <div class="heroterm mt22">
+          <div class="term">
+            <div class="termbar"><span class="sig"></span>oratis · sharing<span style="margin-left:auto;color:var(--ok)">● ready</span></div>
+            <div class="termbody"><span class="termline"><span class="prompt"></span><span style="color:var(--ink)">whoami</span></span><span class="termline out">↳ oratis · 10 年产品 · building in public</span><span class="termline out ai">:: agenda — <b>3 personas → 3 opportunities → 1 loop</b></span><span class="termline out">↳ finale: introducing <b>Loopback ↺</b><span class="cursor"></span></span></div>
+          </div>
+        </div>
+        <div class="row mt18" style="gap:16px">
+          <span class="dot sig">分享人 · Oratis</span>
+          <span class="dot ai">Agentic Thinking</span>
+          <span class="dot ok">loopbackagent.com</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ 02 · THE QUESTION ════════ -->
+    <section class="slide" data-title="问题">
+      <div class="shead">
+        <div class="eyebrow">// THE QUESTION · 一位创业者朋友对我说</div>
+        <h1 class="st">「Agent，现在<span class="g">没法做</span>了。」</h1>
+        <div class="sub">他的推理很完整：把用户分成三类人，每一类都在离开你。</div>
+      </div>
+      <div class="sbody">
+        <div class="cols c3">
+          <div class="tile"><div class="ic">🛋️</div><div class="tt">第一类 <span class="en">no intent</span></div><div class="dd">完全<b>没有自己做一个新东西的起心动念</b>。你的 agent 再强，他连开始的念头都没有。</div></div>
+          <div class="tile"><div class="ic">🧗</div><div class="tt">第二类 <span class="en">no leverage</span></div><div class="dd">有自己的 idea，但<b>没有技术理解力</b>——用不好 coding agent，因此也很难用好基于 coding agent 之上的其他 agent 体验。</div></div>
+          <div class="tile"><div class="ic">🔧</div><div class="tt">第三类 <span class="en">diy</span></div><div class="dd">有 idea，也能用好 coding agent。他们说：「<b>我不需要你们的 agent 产品</b>，我直接用 Claude Code / Codex 自己搭就好。」</div></div>
+        </div>
+        <div class="banner warn mt18"><span class="mono" style="color:var(--warn)">∴ 他的结论</span><span>所有 agent 产品都<b>丧失了用户基</b>，或者正走在丧失用户基的路上。</span></div>
+      </div>
+    </section>
+
+    <!-- ════════ 03 · THE REFRAME ════════ -->
+    <section class="slide" data-title="反转">
+      <div class="shead">
+        <div class="eyebrow">// THE REFRAME · 换个角度看同一批人</div>
+        <h1 class="st">在我看来，这三类人恰好是<span class="c">三个大机会</span>。</h1>
+      </div>
+      <div class="sbody">
+        <table class="sq">
+          <thead><tr><th style="width:190px">同一批人</th><th style="width:390px">真正的信号</th><th>对应的机会</th></tr></thead>
+          <tbody>
+            <tr><td class="who">🛋️ 不想动手的人</td><td>不是没需求 —— 是<span class="gap">生成的学习、操作成本太高</span></td><td><span class="opp">消费即生成</span> · 主动性机会 + 低成本机会</td></tr>
+            <tr><td class="who">🧗 用不好 coding agent 的人</td><td>Claude Code / Codex 很强，但对白领、泛白领用户，<span class="gap">理解、学习、适应成本还很高</span></td><td><span class="opp">泛化 · 无代码</span>的通用 / 垂直 AI agent 系统</td></tr>
+            <tr><td class="who">🔧 直接自建的人</td><td>vibe coding 供给爆炸，<span class="gap">应用从「悦人」变「悦己」、用一次就丢</span></td><td><span class="opp">个性化 + 中间层 + 日抛型应用</span> · 记忆与进化增值</td></tr>
+          </tbody>
+        </table>
+        <div class="banner info mt14"><span class="mono" style="color:var(--ai)">::</span><span>用户基没有消失 —— 只是每一类人都在等一种<b>还没被做出来的产品形态</b>。接下来逐个拆开。</span></div>
+      </div>
+    </section>
+
+    <!-- ════════ 04 · OPPORTUNITY 1 ════════ -->
+    <section class="slide" data-title="机会一">
+      <div class="shead">
+        <div class="eyebrow">// OPPORTUNITY 01 · 不想动手的人</div>
+        <h1 class="st">消费即生成 —— <span class="c">AI 先动手</span>，人只做选择。</h1>
+        <div class="sub">他们不是没有问题要解决，而是「打开工具 → 想 prompt → 学操作」这条路太贵。把生成藏进消费行为里，门槛就消失了。</div>
+      </div>
+      <div class="sbody">
+        <div class="cols c2" style="gap:18px">
+          <div class="mode bd">
+            <div class="mh"><span class="ic">📡</span><span class="t">主动性机会</span></div>
+            <div class="who">proactive · AI 主动发起生成</div>
+            <ul style="margin-bottom:0">
+              <li>不等用户开口 —— <b style="color:var(--ink)">AI 主动发起生成</b></li>
+              <li>从<b style="color:var(--ink)">用户自己的问题</b>出发：多模态感知他正在经历什么</li>
+              <li>从<b style="color:var(--ink)">他人的内容</b>出发：看到的每一条内容都可以是创建的起点</li>
+            </ul>
+          </div>
+          <div class="mode op">
+            <div class="mh"><span class="ic">👆</span><span class="t">低成本机会</span></div>
+            <div class="who">low-cost · 反馈轻到不像操作</div>
+            <ul style="margin-bottom:0">
+              <li>输入不靠 prompt —— 靠<b style="color:var(--ink)">多模态感知问题</b></li>
+              <li>用户只需<b style="color:var(--ink)">选择 · 点击 · 滑动</b>，就完成了一次反馈</li>
+              <li>低成本反馈直接驱动下一轮生成，越用越准</li>
+            </ul>
+          </div>
+        </div>
+        <div class="elevator mt14"><b class="c">AI 主动生成</b> <span class="ar">─▶</span> 人用 <b class="g">选择 / 点击 / 滑动</b> 投票 <span class="ar">─▶</span> <b class="c">下一轮生成更懂你</b> —— 消费行为本身，成了创建的起点。</div>
+      </div>
+    </section>
+
+    <!-- ════════ 05 · OPPORTUNITY 2 ════════ -->
+    <section class="slide" data-title="机会二">
+      <div class="shead">
+        <div class="eyebrow">// OPPORTUNITY 02 · 想生成、但用不好 coding agent 的人</div>
+        <h1 class="st">能力已经够强，<span class="g">台阶</span>还没修好。</h1>
+        <div class="sub">这类人的存在恰恰说明：Claude Code / Codex 的能力虽强，但对白领、泛白领以及更泛化的用户，<b>理解、学习、适应的成本还很高</b>。</div>
+      </div>
+      <div class="sbody">
+        <div class="cols c3">
+          <div class="tile"><div class="ic">🧠</div><div class="tt">理解成本 <span class="en">understand</span></div><div class="dd">仓库、分支、终端、上下文…… coding agent 的世界观<b>默认你是工程师</b>。</div></div>
+          <div class="tile"><div class="ic">📚</div><div class="tt">学习成本 <span class="en">learn</span></div><div class="dd">prompt 技巧、工具链、调试思路 —— 每一样都是<b>业务专家不该被要求掌握</b>的前置课。</div></div>
+          <div class="tile"><div class="ic">🌀</div><div class="tt">适应成本 <span class="en">adapt</span></div><div class="dd">模型和工具月月在变，跟上节奏本身就是一份<b>全职工作</b>。</div></div>
+        </div>
+        <div class="banner sig mt18"><span class="mono" style="color:var(--signal)">★ 机会</span><span>这正是<b>泛化的、无代码的、通用或垂直的 AI agent 系统</b>的机会 —— 把 coding agent 的能力包进业务语言里：用户声明「要什么」，系统消化「怎么做」。</span></div>
+      </div>
+    </section>
+
+    <!-- ════════ 06 · OPPORTUNITY 3 ════════ -->
+    <section class="slide" data-title="机会三">
+      <div class="shead">
+        <div class="eyebrow">// OPPORTUNITY 03 · 直接用 Claude Code / Codex 自建的人</div>
+        <h1 class="st">自建者带来的，是<span class="c">供给爆炸后</span>的三个新市场。</h1>
+      </div>
+      <div class="sbody">
+        <div class="cols c3">
+          <div class="tile"><div class="ic">🪞</div><div class="tt">个性化 <span class="en">for-me</span></div><div class="dd">vibe coding 让应用供给过剩 —— 应用从「<b>悦人</b>」变为「<b>悦己</b>」：不为市场而做，只为自己此刻的问题而做。</div></div>
+          <div class="tile"><div class="ic">🧱</div><div class="tt">中间层 <span class="en">middleware</span></div><div class="dd">没有 AI coding 时，工程师也不会所有代码都自己写 —— 用 <b>npm</b> 引组件；研究员不会从头搭框架 —— 用 <b>CUDA</b>。AI coding 时代同样需要自己的中间层。</div></div>
+          <div class="tile"><div class="ic">🗑️</div><div class="tt">日抛型应用 <span class="en">disposable</span></div><div class="dd">有问题现解决，<b>用一次就存档</b> —— 已经是 vibe coding 应用的显著特征。</div></div>
+        </div>
+        <div class="banner info mt18"><span class="mono" style="color:var(--ai)">::</span><span>「日抛」反而放大了<b>记忆与进化</b>的价值 —— 应用可以日抛，但沉淀下来的偏好、上下文和流程不该日抛。<b>只有记住和进化，才能产生更大价值。</b></span></div>
+      </div>
+    </section>
+
+    <!-- ════════ 07 · THE MAP ════════ -->
+    <section class="slide" data-title="Loop 图谱">
+      <div class="shead">
+        <div class="eyebrow">// THE MAP · 三个机会的公共底座</div>
+        <h1 class="st sm">上面所有机会，在底层都离不开同一条 <span class="c">Loop</span>。</h1>
+      </div>
+      <div class="sbody">
+        <div class="stack">
+          <div class="layer"><span class="no">①</span><span class="nm">目标<span class="en">goal</span></span><span class="ds">从输入，到「<b>感知 → 知觉 → 直觉</b>」的前馈系统 —— 问对问题</span><span class="rt"><span class="tag ai">feedforward</span></span></div>
+          <div class="layer"><span class="no">②</span><span class="nm">认知<span class="en">cognition</span></span><span class="ds">（<b>推理 · 判断 · 规划</b>）∩ <b>记忆</b> —— 交集处才是可复利的认知</span><span class="rt"><span class="tag">reason ∩ memory</span></span></div>
+          <div class="layer"><span class="no">③</span><span class="nm">行动<span class="en">action</span></span><span class="ds"><b>编码 · 部署 · 运维 · 交付</b> —— e2e 解决问题 · <b>VnV</b>（verified by AI / validated by human）</span><span class="rt"><span class="tag ai">verify</span> <span class="tag signal">validate</span></span></div>
+          <div class="layer"><span class="no">④</span><span class="nm">结果<span class="en">outcome</span></span><span class="ds"><b>Build in public</b> —— GTM 与用户反馈的闭环 · Data Agent 用 AI 整体分析数据反馈</span><span class="rt"><span class="tag">build in public</span></span></div>
+          <div class="layer evolve"><span class="no">⑤</span><span class="nm">反馈循环<span class="en">loopback ★</span></span><span class="ds"><b style="color:var(--ai)">Loopback</b>：综合结果，<b>重新调整目标</b> —— 回到 ①，循环即复利</span><span class="rt"><span class="tag ai">↺ loop</span></span></div>
+        </div>
+        <div class="elevator mt14"><b class="g">目标</b> <span class="ar">→</span> <b>认知</b> <span class="ar">→</span> <b>行动</b> <span class="ar">→</span> <b>结果</b> <span class="ar">→</span> <b class="c">反馈循环 ↺</b> <span class="ar">→</span> <b class="g">新目标</b> —— 接下来沿这条回路逐层展开。</div>
+      </div>
+    </section>
+
+    <!-- ════════ 08 · GOAL · 问对问题 ════════ -->
+    <section class="slide" data-title="目标 · 问对问题">
+      <div class="shead">
+        <div class="eyebrow">// ① GOAL · 目标从哪里来</div>
+        <h1 class="st">AI 时代，人最重要的能力是<span class="g">问对问题</span>。</h1>
+        <div class="sub">agent 的目标，一向由人的输入决定。但<b>普通用户和专家给 agent 设定的目标，是两个世界</b> —— 「问对问题」的能力，成了 agent 普及路上最大的用户成本和障碍。那怎么办？</div>
+      </div>
+      <div class="sbody">
+        <div class="cols c2" style="gap:18px">
+          <div class="mode bd">
+            <div class="mh"><span class="ic">📡</span><span class="t">主动感知问题</span></div>
+            <div class="who">proactive sensing · AI 侧</div>
+            <div class="desc" style="margin-bottom:0">让<b>独立的 AI 专业化地设定目标</b> —— 多模态感知用户正在经历的问题，替他把「模糊的难受」翻译成「明确的目标」，而不是等一句完美的 prompt。</div>
+          </div>
+          <div class="mode op">
+            <div class="mh"><span class="ic">🔁</span><span class="t">前馈系统</span></div>
+            <div class="who">feedforward · 系统侧</div>
+            <div class="desc" style="margin-bottom:0">在开发<b>之前、之中、之后</b>，都用不同的系统做反馈验证 —— 目标不是一次性输入，而是被一层层「预演」出来的。下一页是我自己的实操案例。</div>
+          </div>
+        </div>
+        <div class="row mt18 gap8" style="justify-content:center">
+          <span class="chip">感知 perception</span><span class="mono" style="color:var(--dim)">→</span>
+          <span class="chip ai">知觉 apperception</span><span class="mono" style="color:var(--dim)">→</span>
+          <span class="chip on">直觉 intuition</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ 09 · GOAL · 前馈案例 ════════ -->
+    <section class="slide" data-title="目标 · 前馈案例">
+      <div class="shead">
+        <div class="eyebrow">// ① GOAL · 我的 AI CODING 前馈系统（实操）</div>
+        <h1 class="st sm">在写第一行代码之前，先跑一个<span class="c">最原始的前馈系统</span>。</h1>
+      </div>
+      <div class="sbody">
+        <div class="cols" style="grid-template-columns:1.02fr .98fr;gap:20px">
+          <div>
+            <div class="loopstep"><span class="ic run">1</span><div class="bd"><span class="t">了解市场</span> — 和 AI 多轮对话做市场调研。<div class="sub">一般调用 deep research：规模 · 竞品 · 定价 · 时机</div></div></div>
+            <div class="loopstep"><span class="ic run">2</span><div class="bd"><span class="t">了解用户</span> — 推测用户聚集地，抓真实声音。<div class="sub">抓取这些用户在互联网上的真实表达 → 归类 · 语义分析</div></div></div>
+            <div class="loopstep"><span class="ic run">3</span><div class="bd"><span class="t">探寻目标</span> — 从模糊想法到完整方案。<div class="sub">用 ak 的三层文档系统组织完整的 md 体系</div></div></div>
+            <div class="loopstep"><span class="ic ok">4</span><div class="bd"><span class="t">复用基建</span> — 引入可复用的能力,不重复造轮子。<div class="sub">产品设计 · 部署能力 · 打点分析方案 …</div></div></div>
+          </div>
+          <div>
+            <div class="term">
+              <div class="termbar"><span class="sig"></span>feedforward · before coding<span style="margin-left:auto;color:var(--ai)">multi-turn</span></div>
+              <div class="termbody"><span class="termline"><span class="prompt"></span><span style="color:var(--ink)">new-project --before-coding</span></span><span class="termline out ai">↳ deep research: market sizing · competitors … <b>done</b></span><span class="termline out ai">↳ user voices: 3 communities crawled → clustered</span><span class="termline out">↳ docs: vague idea → <b>3-layer md system</b> · reusable infra loaded</span><span class="termline out">:: goal is now <span style="color:var(--ok)">executable</span> — coding starts here<span class="cursor"></span></span></div>
+            </div>
+            <div class="banner info mt10"><span class="mono" style="color:var(--ai)">::</span><span>这一系列多轮对话，就是一个<b>最原始的前馈系统</b> —— 目标在开工前已经被验证过一轮。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ 10 · GOAL · 直觉 ════════ -->
+    <section class="slide" data-title="目标 · 直觉">
+      <div class="shead">
+        <div class="eyebrow">// ① GOAL · 十年产品生涯的观察</div>
+        <h1 class="st">我见过的产品经理，只有<span class="g">两类</span>。</h1>
+      </div>
+      <div class="sbody">
+        <div class="cols c2" style="gap:18px">
+          <div class="mode op">
+            <div class="mh"><span class="ic">🧮</span><span class="t">逻辑派</span></div>
+            <div class="who">大部分人 · 因果驱动</div>
+            <div class="desc" style="margin-bottom:0">通过<b>逻辑</b>做产品：在一次次迭代中，建立与用户体验、反馈、数据的<b>因果联系</b>，进而提出下一个目标。可学习、可复制、可规模化。</div>
+          </div>
+          <div class="mode bd">
+            <div class="mh"><span class="ic">⚡</span><span class="t">直觉派</span></div>
+            <div class="who">乔布斯式的产品天才 · 极少数</div>
+            <div class="desc" style="margin-bottom:0">靠<b>直觉</b>做产品 —— 直觉来自大量经历的积累。偏执地坚持自己的判断，<b>哪怕没有人相信</b>。事实上，想成为这样的产品人非常困难。</div>
+          </div>
+        </div>
+        <div class="banner sig mt18"><span class="mono" style="color:var(--signal)">★ 我相信</span><span><b>主动感知 + 前馈系统</b>，最终会演化成一种<b>直觉系统</b> —— 让 AI 拥有像人一样的直觉能力。逻辑派的方法论喂出直觉派的判断力。</span></div>
+      </div>
+    </section>
+
+    <!-- ════════ 11 · ACTION · VNV ════════ -->
+    <section class="slide" data-title="行动 · VnV">
+      <div class="shead">
+        <div class="eyebrow">// ③ ACTION · e2e 解决问题 · <b>VNV</b></div>
+        <h1 class="st sm">Verified by <span class="c">AI</span>，validated by <span class="g">human</span>。</h1>
+        <div class="sub">感知 + 主动性降低了参与门槛，前馈系统拉齐了专家与普通用户 —— 但 AI 完成的项目<b>是否真的 work</b>，还需要一套整体的 review 系统。</div>
+      </div>
+      <div class="sbody">
+        <div class="cols c2" style="gap:18px">
+          <div class="mode bd">
+            <div class="mh"><span class="ic">🤖</span><span class="t">Verified by AI</span></div>
+            <div class="who">机器先自证 · 代码 → 系统 → 体验</div>
+            <ul>
+              <li><b style="color:var(--ink)">skills · hooks · CI</b> 机制，保证代码无误</li>
+              <li><b style="color:var(--ink)">三级 docs 体系</b>，保证与整个系统上下文兼容</li>
+              <li><b style="color:var(--ink)">e2e review</b>：AI 整体走查用户旅程，给出 UX 反馈</li>
+            </ul>
+            <div class="ex"><div class="lab">▸ 真实案例 · 在 mac 上做 windows 软件</div><div class="q">云上开一台 Windows VM → AI 走 RDP 进去装好软件 → 开录屏 → 按 runbook 走完整个 user journey → 产出 UX 问题清单并优化。</div></div>
+          </div>
+          <div class="mode op">
+            <div class="mh"><span class="ic">🙋</span><span class="t">Validated by human</span></div>
+            <div class="who">人做最后把关 · ship 之前</div>
+            <ul>
+              <li>任何能力 ship 前：<b style="color:var(--ink)">开发者本人 + 一个测试用户群组</b></li>
+              <li>对功能做<b style="color:var(--ink)">实际的 e2e 检验</b>，产出优化列表</li>
+              <li>据此迭代，实际交付时<b style="color:var(--ink)">保证无问题</b></li>
+            </ul>
+            <div class="ex"><div class="lab">▸ 分工</div><div class="q">AI 证明「它按我说的做了」，人验证「它做的就是用户要的」。</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ 12 · OUTCOME ════════ -->
+    <section class="slide" data-title="结果 · Build in public">
+      <div class="shead">
+        <div class="eyebrow">// ④ OUTCOME · 循环中最重要的一环</div>
+        <h1 class="st sm">Build in public —— 但别<span class="g">一个人</span>扛。</h1>
+        <div class="sub">build in public 已是 AI 行业快速开发的标配：ship 后快速发布、在社媒上与用户<b>公开、迅速地沟通</b>、组建自己的社群 —— 海外通常由创始人本人承担。但一个人的时间有限。</div>
+      </div>
+      <div class="sbody">
+        <div class="cols c2" style="gap:18px">
+          <div class="mode bd">
+            <div class="mh"><span class="ic">🎧</span><span class="t">Feedback Agent</span></div>
+            <div class="who">主 · 反馈的收口与运营</div>
+            <ul style="margin-bottom:0">
+              <li>全网<b style="color:var(--ink)">自动收集你产品的反馈</b></li>
+              <li><b style="color:var(--ink)">自动化运营社群</b>，第一时间接住用户</li>
+              <li>分类用户反馈 · <b style="color:var(--ink)">整理 NPS</b>，反哺产品优化</li>
+            </ul>
+          </div>
+          <div class="mode bd">
+            <div class="mh"><span class="ic">📊</span><span class="t">Data Agent</span></div>
+            <div class="who">辅 · 数据的整体分析</div>
+            <ul style="margin-bottom:0">
+              <li>自动收集<b style="color:var(--ink)">产品数据</b>，GTM 与反馈闭环同看</li>
+              <li>用 AI <b style="color:var(--ink)">整体分析数据反馈</b>，不只报表</li>
+              <li>趋势 · 异常 · 周报，替你盯着结果</li>
+            </ul>
+          </div>
+        </div>
+        <div class="banner sig mt14"><span class="mono" style="color:var(--signal)">★</span><span>这一系列 agent 能力，<b>我们内部已经用了很久</b> —— 现在，准备发布出来服务大家。</span></div>
+      </div>
+    </section>
+
+    <!-- ════════ 13 · INTRODUCING LOOPBACK 1/3 ════════ -->
+    <section class="slide" data-title="Introducing · 是什么">
+      <div class="shead">
+        <div class="eyebrow">// INTRODUCING LOOPBACK ↺ · 1/3</div>
+        <h1 class="st">给不写代码的团队，一套<span class="g">会自己长大</span>的反馈中台。</h1>
+        <div class="sub"><b>一句话定位：</b>把邮件 / 社群 / 应用商店 / 问卷 / 社媒里的用户声音，收拢成「<span style="color:var(--signal)">收口 → 理解 → 行动 → 进化</span>」一条回路 —— 就是刚才那张图谱的<b>产品化</b>。</div>
+      </div>
+      <div class="sbody">
+        <div class="cols c5">
+          <div class="tile green"><div class="ic">🪄</div><div class="tt" style="font-size:17px">傻瓜式 <span class="en">foolproof</span></div><div class="dd">回答业务问题，不是 API 配置。<b>几分钟上线</b>，不是几个月。</div></div>
+          <div class="tile cyan"><div class="ic">🧬</div><div class="tt" style="font-size:17px">进化式 <span class="en">evolving</span></div><div class="dd">流程不是配出来的 —— <b>AI 写、你审批</b>、它持续学。</div></div>
+          <div class="tile"><div class="ic">🎛️</div><div class="tt" style="font-size:17px">双模式 <span class="en">dual-mode</span></div><div class="dd">无代码<b>用</b>、低代码<b>造</b>。同一个大白话入口。</div></div>
+          <div class="tile"><div class="ic">🌏</div><div class="tt" style="font-size:17px">全球化 <span class="en">china+global</span></div><div class="dd">一套后台、两条轨。<b>国内外通吃</b>，不维护两套。</div></div>
+          <div class="tile"><div class="ic">💳</div><div class="tt" style="font-size:17px">商业化 <span class="en">value-aligned</span></div><div class="dd">为<b>被闭环的反馈</b>付费，不为烧掉的 token。</div></div>
+        </div>
+        <div class="banner sig mt18"><span class="mono" style="color:var(--signal)">★ 北极星</span><span>我们和你看同一个数：<b>每周被「闭环」的反馈条数（WCLF）</b> —— 被正确分类 → 路由到对的人 → 有明确处置 →（可选）回送用户。</span></div>
+      </div>
+    </section>
+
+    <!-- ════════ 14 · INTRODUCING LOOPBACK 2/3 ════════ -->
+    <section class="slide" data-title="Introducing · Coding Loop">
+      <div class="shead">
+        <div class="eyebrow">// INTRODUCING LOOPBACK ↺ · 2/3 · <b>差异化：进化式 coding loop</b></div>
+        <h1 class="st sm">会自己写流程 —— 而且<span class="c">上线前先自证</span>。</h1>
+      </div>
+      <div class="sbody">
+        <div class="cols" style="grid-template-columns:1.02fr .98fr;gap:20px">
+          <div>
+            <div class="loopstep"><span class="ic ok">1</span><div class="bd"><span class="t">Goal</span> — 声明想要的结果，不是步骤。<div class="sub">「P0 故障 30 分钟内人工跟进」</div></div></div>
+            <div class="loopstep"><span class="ic run">2</span><div class="bd"><span class="t">Chat</span> — AI 用大白话追问，把目标变可执行。<div class="sub">「crash、payment_failed 算 P0 吗？通知走飞书还是企微？」</div></div></div>
+            <div class="loopstep"><span class="ic run">3</span><div class="bd"><span class="t">Sandbox diff</span> — 在真实历史上 dry-run，给出 before/after。<div class="sub">在过去 2,000 条反馈上重放 · 不产生任何真实副作用</div></div></div>
+            <div class="loopstep"><span class="ic ok">4</span><div class="bd"><span class="t">Approve</span> — 你握「上线」按钮。<div class="sub">版本化 · 一键回滚 · 上线后持续学人工修正</div></div></div>
+            <div class="row mt18 gap8">
+              <span class="chip ai">▸ verified by AI</span>
+              <span class="chip on">▸ validated by human</span>
+            </div>
+          </div>
+          <div>
+            <div class="term">
+              <div class="termbar"><span class="sig"></span>builder · loop<span style="margin-left:auto;color:var(--ai)">dry-run</span></div>
+              <div class="termbody"><span class="termline"><span class="prompt"></span><span style="color:var(--ink)">goal: 差评自动安抚 → 转工单</span></span><span class="termline out ai">↳ drafting workflow <b>soothe_escalate.flow</b></span><span class="termline out">↳ replay on <b>2,000</b> items … <span style="color:var(--ok)">ok</span></span><span class="termline out">+184 自动回复 · +37 P0 路由 · <span style="color:var(--ok)">0 regressions</span></span></div>
+            </div>
+            <div class="diff mt10"><span class="hdr">~ rules/soothe_escalate.flow　v3 → v4</span><span class="ctx">  on review where sentiment = negative</span><span class="add">+   draft_reply(tone="apologetic_calm")</span><span class="add">+   if topic in P0: route → human &lt; 30m</span><span class="add">+   weekly: cluster → digest</span></div>
+          </div>
+        </div>
+        <div class="banner info mt14"><span class="mono" style="color:var(--ai)">::</span><span><b>沙盒历史重放 diff + 人始终握批准权</b> —— 正是前面说的 VnV 落进产品：AI 先自证，人做最后把关。</span></div>
+      </div>
+    </section>
+
+    <!-- ════════ 15 · INTRODUCING LOOPBACK 3/3 ════════ -->
+    <section class="slide" data-title="Introducing · 真实闭环">
+      <div class="shead">
+        <div class="eyebrow">// INTRODUCING LOOPBACK ↺ · 3/3 · <b>生产环境的一条真实回路</b></div>
+        <h1 class="st sm">一条差评 → 研发修复 → 回复 → 确认，<span class="c">一天内闭环</span>。</h1>
+      </div>
+      <div class="sbody">
+        <div class="flow">
+          <div class="fstep ai">
+            <div class="sn">① 发起 · ingest</div>
+            <div class="st2">AI 发起反馈</div>
+            <div class="ac">🤖 Feedback Agent</div>
+            <div class="bd"><b>🚨 重要+紧急</b> · NPS 贬损者 <b>6/10</b><br>自动判 <b>P1 · negative</b><br>话题 <span class="mono">ai_dumb · performance</span><br>建议处理人 <b>研发</b> · 24h 内</div>
+            <div class="res" style="color:var(--ai)">▸ 主动捞出，不等用户找上门</div>
+          </div>
+          <div class="ar">→</div>
+          <div class="fstep eng">
+            <div class="sn">② 处理 · act</div>
+            <div class="st2" style="color:var(--ink)">研发处理</div>
+            <div class="ac">⌨ Coding Agent + 👩‍💻 研发</div>
+            <div class="bd">CLI 自动建 <b>GitLab issue #58</b> 并 @负责人<br>研发定位 → 模型区域在<b>日本</b><br>迁至离用户最近节点<br>首包延迟 <b>4s → 2s</b></div>
+            <div class="res" style="color:var(--ok)">✓ 已修复</div>
+          </div>
+          <div class="ar">→</div>
+          <div class="fstep ai">
+            <div class="sn">③ 起草 · draft</div>
+            <div class="st2">AI 起草回复</div>
+            <div class="ac">🤖 Feedback Agent · v1</div>
+            <div class="bd">按要求 <b>高情商、不披露技术细节</b> · en<br><span style="color:var(--dim);font-style:italic">“…rolled out targeted optimizations… far faster, more reliable responses…”</span></div>
+            <div class="res" style="color:var(--ai)">▸ 结合上下文自动生成</div>
+          </div>
+          <div class="ar">→</div>
+          <div class="fstep human">
+            <div class="sn">④ 确认 · approve</div>
+            <div class="st2">人工确认发送</div>
+            <div class="ac">🙋 运营 · Yuna</div>
+            <div class="bd">复核后回复「<b>确认发送</b>」<br>✅ 已发送 · 邮件(NPS) → aaron@…<br><span class="mono">2026-06-29 03:33 UTC</span></div>
+            <div class="res" style="color:var(--signal)">✓ 人始终握批准权</div>
+          </div>
+        </div>
+        <div class="row mt14" style="gap:11px;flex-wrap:nowrap;align-items:stretch">
+          <span class="feat" style="flex:1"><span class="fi">🔁</span><div><div class="ft">这正是那条 Loop 走完了一圈</div><div class="fs">目标（AI 主动感知）→ 行动（coding agent 修）→ 结果（回复用户）→ 反馈循环（重新调整目标）。</div></div></span>
+          <span class="feat" style="flex:1"><span class="fi">🌐</span><div><div class="ft">支持所有语言 · 自动翻译</div><div class="fs">原文 + 译文并存；团队读译文确认，回复按用户语言发出。</div></div></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ 16 · CTA ════════ -->
+    <section class="slide pad0" data-title="行动">
+      <div class="sbody" style="align-items:center;justify-content:center;text-align:center;padding:40px">
+        <span class="mk" style="width:58px;height:58px;border-radius:13px;background:linear-gradient(#b1ef45,#a3e635);display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg class="lbmark" style="width:36px;height:36px;color:#0a0d04"><use href="#ulb"/></svg></span>
+        <h1 class="st" style="font-size:54px">让每一个想法，都 <span class="g">loopback</span>。</h1>
+        <div class="sub" style="text-align:center;margin:18px auto 0;font-size:18px">三类人 · 三个机会 · 一条 Loop —— 现在轮到你把自己的第一条回路跑起来。</div>
+        <div class="row mt22" style="justify-content:center;gap:16px">
+          <span class="btn pri" style="padding:16px 34px;font-size:18px">visit loopbackagent.com →</span>
+          <span class="btn ai" style="padding:16px 28px;font-size:16.5px">▸ 加我微信 oratis · 送你 Ultra 会员</span>
+        </div>
+        <div class="mono mt14" style="font:600 12.5px/1.5 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em">wechat: oratis · ultra membership on me · thank you</div>
+        <div class="row mt22" style="justify-content:center;gap:18px;border-top:1px solid var(--line);padding-top:18px;margin-top:26px">
+          <span class="dot ok">loopbackagent.com</span>
+          <span class="dot sig">分享人 · Oratis</span>
+          <span class="legend"><span class="dot sig">绿 = 人类操作</span><span class="dot ai">青 = AI · loop · 机器</span></span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="chrome">
+  <span class="brand"><svg class="lbmark"><use href="#ulb"/></svg> Agentic Thinking · Oratis</span>
+  <span class="spacer"></span>
+  <span class="hint"><span class="kbd">←</span> <span class="kbd">→</span> 翻页 · <span class="kbd">F</span> 全屏 · <span class="kbd">P</span> PDF</span>
+  <span class="nav"><button id="prev" title="上一页">‹</button><button id="next" title="下一页">›</button></span>
+  <span class="count"><b id="cur">01</b> / <span id="tot">16</span></span>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var bar=document.getElementById('bar'), cur=document.getElementById('cur'), tot=document.getElementById('tot');
+  var i=0; tot.textContent=String(slides.length).padStart(2,'0');
+
+  function pad(n){return String(n+1).padStart(2,'0');}
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i);});
+    bar.style.width=((i)/(slides.length-1)*100)+'%';
+    cur.textContent=pad(i);
+    try{location.hash=String(i+1);}catch(e){}
+  }
+  function next(){show(i+1);} function prev(){show(i-1);}
+
+  // viewport-fit scaling (keep 1280×720, never crop)
+  function fit(){
+    var s=Math.min(window.innerWidth/1280,(window.innerHeight-44)/720);
+    s=Math.min(s,1.4);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit); fit();
+
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='l'||k==='j'){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='h'||k==='k'){e.preventDefault();prev();}
+    else if(k==='Home'){e.preventDefault();show(0);}
+    else if(k==='End'){e.preventDefault();show(slides.length-1);}
+    else if(k==='f'||k==='F'){ if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();} else {document.exitFullscreen&&document.exitFullscreen();} }
+    else if(k==='p'||k==='P'){e.preventDefault();window.print();}
+  });
+
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();next();});
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();prev();});
+
+  // click background to advance (ignore the control chrome & decorative buttons)
+  document.getElementById('deck').addEventListener('click',function(e){
+    if(e.target.closest('.btn')||e.target.closest('.chrome'))return;
+    var mid=window.innerWidth/2;
+    if(e.clientX<mid*0.5){prev();}else{next();}
+  });
+
+  // deep-link to a slide via #n
+  var h=parseInt((location.hash||'').replace('#',''),10);
+  show(isFinite(h)&&h>0?h-1:0);
+})();
+</script>
+</body>
+</html>

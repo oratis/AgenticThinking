@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools as Extension · Agentic Thinking EP02</title>
+<meta name="description" content="用 Data Agent 的日报案例，复现订单重复计数，比较三种计算结果。">
+<style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */</style>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#08090a; --bg-soft:#0f1113; --bg-card:#121517; --fg:#e8eaed; --fg-dim:#9aa0a6;
+  --fg-faint:#6b7075; --accent:#22e06b; --accent-dim:#149c48; --accent-soft:rgba(34,224,107,.11);
+  --border:#23272b; --border-soft:#1a1d20; --code-bg:#0d1013; --shadow:0 1px 3px rgba(0,0,0,.5);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:920px;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#fbfbfa; --bg-soft:#f4f5f4; --bg-card:#fff; --fg:#16181a; --fg-dim:#5b6166;
+    --fg-faint:#868c92; --accent:#0a8f3c; --accent-dim:#0a8f3c; --accent-soft:rgba(10,143,60,.09);
+    --border:#e2e5e7; --border-soft:#edeff0; --code-bg:#f6f7f8; --shadow:0 1px 2px rgba(0,0,0,.06);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08090a; --bg-soft:#0f1113; --bg-card:#121517; --fg:#e8eaed; --fg-dim:#9aa0a6;
+  --fg-faint:#6b7075; --accent:#22e06b; --accent-dim:#149c48; --accent-soft:rgba(34,224,107,.11);
+  --border:#23272b; --border-soft:#1a1d20; --code-bg:#0d1013; --shadow:0 1px 3px rgba(0,0,0,.5);
+}
+:root[data-theme="light"]{
+  --bg:#fbfbfa; --bg-soft:#f4f5f4; --bg-card:#fff; --fg:#16181a; --fg-dim:#5b6166;
+  --fg-faint:#868c92; --accent:#0a8f3c; --accent-dim:#0a8f3c; --accent-soft:rgba(10,143,60,.09);
+  --border:#e2e5e7; --border-soft:#edeff0; --code-bg:#f6f7f8; --shadow:0 1px 2px rgba(0,0,0,.06);
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum" 0}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:0;max-width:1360px;margin:0 auto}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;
+  border-right:1px solid var(--border-soft);padding:26px 18px 60px 24px;background:var(--bg)}
+.sidebar::-webkit-scrollbar{width:7px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+main{min-width:0;padding:56px 44px 140px;max-width:var(--maxw)}
+
+/* ---------- masthead ---------- */
+.brand{display:block;text-decoration:none;color:inherit;margin-bottom:22px}
+.brand .kicker{font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--fg-faint);font-weight:700}
+.brand .ttl{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-top:5px;line-height:1.3}
+.brand .ttl em{font-style:normal;color:var(--accent)}
+.pill{display:inline-block;background:var(--accent);color:#04120a;font-weight:800;font-size:10px;
+  letter-spacing:.09em;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:6px}
+:root[data-theme="light"] .pill{color:#fff}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .pill{color:#fff}}
+
+/* ---------- toc ---------- */
+.toc-label{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--fg-faint);
+  font-weight:700;margin:0 0 8px;padding-top:14px;border-top:1px solid var(--border-soft)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc>ul>li{margin:0}
+.toc a{display:block;text-decoration:none;color:var(--fg-dim);font-size:13.5px;line-height:1.45;
+  padding:5px 10px;border-radius:6px;border-left:2px solid transparent;transition:.13s}
+.toc a:hover{color:var(--fg);background:var(--bg-soft)}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.toc>ul>li>a{font-weight:650;color:var(--fg);font-size:13.5px;margin-top:9px}
+.sidebar a{border-bottom:0;text-wrap:balance}
+.toc ul ul a{padding-left:20px;font-size:12.5px;color:var(--fg-faint)}
+.toc ul ul ul{display:none}
+
+/* ---------- typography ---------- */
+h1,h2,h3,h4{line-height:1.28;letter-spacing:-.015em;scroll-margin-top:68px;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,40px);font-weight:850;margin:0 0 26px;padding-bottom:16px;
+  border-bottom:2px solid var(--accent)}
+main>h1:not(:first-child){margin-top:88px}
+h2{font-size:26px;font-weight:800;margin:60px 0 18px;padding-top:8px}
+h3{font-size:19px;font-weight:750;margin:38px 0 12px;color:var(--fg)}
+h4{font-size:16px;font-weight:700;margin:26px 0 9px;color:var(--fg-dim)}
+h2 .headerlink,h3 .headerlink,h1 .headerlink{opacity:0;color:var(--accent);text-decoration:none;
+  font-size:.6em;margin-left:.4em;transition:.15s}
+h1:hover .headerlink,h2:hover .headerlink,h3:hover .headerlink{opacity:.55}
+p{margin:0 0 16px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+strong{font-weight:700;color:var(--fg)}
+em{color:var(--fg-dim)}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin:5px 0}
+li>ul,li>ol{margin:5px 0}
+hr{border:0;border-top:1px solid var(--border);margin:52px 0}
+
+/* ---------- blockquote ---------- */
+blockquote{margin:22px 0;padding:14px 20px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;color:var(--fg)}
+blockquote p:last-child{margin-bottom:0}
+blockquote>p:first-child{margin-top:0}
+
+/* ---------- code ---------- */
+code{font-family:var(--mono);font-size:.855em;background:var(--code-bg);
+  padding:.14em .42em;border-radius:4px;border:1px solid var(--border-soft);
+  word-break:break-word}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;
+  padding:16px 18px;overflow-x:auto;margin:20px 0;font-size:13px;line-height:1.6;
+  box-shadow:var(--shadow)}
+pre code{background:none;border:0;padding:0;font-size:inherit;white-space:pre}
+.codehilite{background:#15181c;border:1px solid var(--border);border-radius:10px;
+  margin:20px 0;overflow-x:auto;box-shadow:var(--shadow)}
+.codehilite pre{margin:0;border:0;box-shadow:none;background:none}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--border);border-radius:10px;
+  box-shadow:var(--shadow);background:var(--bg-card)}
+table{border-collapse:collapse;width:100%;font-size:13.8px;line-height:1.55}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--border-soft);vertical-align:top}
+thead th{background:var(--bg-soft);font-weight:700;font-size:12.5px;letter-spacing:.01em;
+  color:var(--fg);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--accent-soft)}
+td code{font-size:.9em;white-space:nowrap}
+
+/* ---------- meta header ---------- */
+.doc-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+.doc-meta span{font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);
+  color:var(--fg-dim);background:var(--bg-soft)}
+.doc-meta span.hi{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
+
+/* ---------- controls ---------- */
+.controls{position:fixed;top:16px;right:18px;display:flex;gap:7px;z-index:50}
+.controls button{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;
+  border:1px solid var(--border);background:var(--bg-card);color:var(--fg-dim);cursor:pointer;
+  box-shadow:var(--shadow);transition:.14s}
+.controls button:hover{color:var(--accent);border-color:var(--accent)}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);width:0;z-index:60;transition:width .1s}
+.menu-btn{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .shell{grid-template-columns:1fr}
+  .controls{top:0;right:0;left:0;height:56px;padding:0 15px;background:var(--bg);
+    align-items:center;justify-content:flex-end;border-bottom:1px solid var(--border)}
+  .sidebar{position:fixed;left:0;top:56px;height:calc(100% - 56px);width:290px;z-index:40;transform:translateX(-100%);
+    transition:transform .22s;background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,.4)}
+  .sidebar.open{transform:none}
+  main{padding:80px 22px 120px;max-width:none}
+  .menu-btn{display:block}
+  h1{font-size:26px} h2{font-size:22px} h3{font-size:17.5px}
+  body{font-size:15.5px}
+}
+@media (max-width:520px){
+  main{padding:76px 15px 100px}
+  th,td{padding:7px 9px;font-size:12.8px}
+  pre,.codehilite{font-size:11.6px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--bg:#fff;--fg:#000;--fg-dim:#333;--border:#ccc;--border-soft:#e5e5e5;
+    --bg-soft:#f7f7f7;--bg-card:#fff;--code-bg:#f7f7f7;--accent:#0a7a34;--accent-soft:#f0faf3}
+  .sidebar,.controls,.progress{display:none}
+  .shell{display:block;max-width:none}
+  main{padding:0;max-width:none}
+  h1{page-break-before:always}
+  main>h1:first-child{page-break-before:avoid}
+  h2,h3{page-break-after:avoid}
+  pre,table,blockquote{page-break-inside:avoid}
+  .codehilite,.codehilite span{background:white;color:black}
+  a{color:#000;border:0}
+  body{font-size:10.5pt;line-height:1.55}
+}
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<div class="controls">
+  <button id="menu-btn" class="menu-btn">☰ 目录</button>
+  <button id="theme-btn">☾ 暗色</button>
+  <button onclick="window.print()">⎙ 打印</button>
+</div>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#top">
+    <div class="kicker">Agentic Thinking</div>
+    <div class="ttl">Tools as <em>Extension</em><span class="pill">EP02</span></div>
+  </a>
+  <div class="toc-label">目录</div>
+  <nav class="toc"><div class="toc">
+<ul>
+<li><a href="#_1">一、同一份日报，为什么有两个收入数字？</a></li>
+<li><a href="#_2">二、先写一句能对账的需求</a></li>
+<li><a href="#60">三、让工具把多出来的 60 元找出来</a></li>
+<li><a href="#_3">四、把一次排查变成每天能用的工具</a></li>
+<li><a href="#_4">五、一份能交接的日报长什么样？</a></li>
+<li><a href="#_5">六、哪些事情可以交给持续集成？</a></li>
+<li><a href="#_6">七、换到你自己的工作里</a></li>
+</ul>
+</div>
+</nav>
+</aside>
+<main id="top">
+<h1 id="tools-as-extension">Tools as Extension<a class="headerlink" href="#tools-as-extension" title="Permanent link">¶</a></h1>
+<div class="doc-meta"><span class="hi">分享人 Oratis</span><span>2026-05-21 14:00</span><span>Agentic Thinking EP02</span><span>资料补编 · 模拟数据</span></div>
+<blockquote>
+<p><strong>资料补编 · Data Agent 案例</strong>　原海报注明“以数据分析为案例”。本篇根据同期项目记录和后续分享整理，未找到直播原稿。下文的问题、订单和金额是为复现实验设计的教学样例。</p>
+</blockquote>
+<h2 id="_1">一、同一份日报，为什么有两个收入数字？<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>运营打开日报，看到昨天新版用户付了 130 元。负责收款的同事翻了订单，算出来只有 70 元。两个人拿的都是昨天的数据，查询也都成功了。你会让 Agent 先查什么？</p>
+<p>先挑一笔订单。用户甲昨天打开了三次新版，买了一次 30 元的服务。日报里，这笔订单出现了几次？</p>
+<p>如果 Agent 只拿到两张报表，它能列出很多种可能。给它看查询和按订单号分组的行数，它就能指给你看，<strong>同一笔 30 元的订单在计算前变成了三行。</strong></p>
+<p>这是这期要讨论的工具选择。人负责说清楚什么算一笔钱，工具让 Agent 看见这笔钱在哪一步被多算了。</p>
+<h2 id="_2">二、先写一句能对账的需求<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>“昨天新版收入多少”有两种常见理解。一个人早上用新版，晚上回到旧版付款。按“用过新版的人”统计，这笔钱算进去。按“付款时使用的版本”统计，这笔钱归旧版。两种算法回答不同的问题。</p>
+<p>这次我们选第一种，给 Agent 的任务可以这样写。</p>
+<blockquote>
+<p>按北京时间昨天零点到今天零点之前，找出至少使用过一次新版的用户。统计这批人同一天的实付订单数、付费人数和实付金额。每个订单号只算一次。零元试用单排除。先给出可复核的草稿，对不上账时保留差异，暂停发布。</p>
+</blockquote>
+<p>这样，工具需要提供什么就清楚了。版本事件决定哪些人入选，订单决定这些人付了多少钱。用户可能在付款之后才打开新版，这个结果也就不能直接说明新版带来了多少新增收入。</p>
+<h2 id="60">三、让工具把多出来的 60 元找出来<a class="headerlink" href="#60" title="Permanent link">¶</a></h2>
+<p>假设记录都在指定日期内，金额都以元计，订单号唯一，暂不涉及退款。下面就是全部输入。</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>用户</th>
+<th>新版使用事件</th>
+<th>订单</th>
+<th>按订单应计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td>3 次</td>
+<td>A01，30 元</td>
+<td>30 元</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>1 次</td>
+<td>B01、B02，各 20 元</td>
+<td>40 元</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>1 次</td>
+<td>C01，0 元试用</td>
+<td>0 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>最容易写出来的查询，把事件表和订单表按用户直接连起来，再对金额求和。甲的三条事件各匹配一次 A01，贡献了 90 元。乙贡献 40 元。合起来正好是报表上的 130 元。</p>
+<p>有人会提议给金额加个 <code>DISTINCT</code>。试算一下，30 元出现三次，只留一次。乙的两笔订单恰好都是 20 元，也只留一次。结果降到 50 元，这次又少了 20 元。<strong>金额相等，订单可以不同。</strong></p>
+<figure class="order-demo" id="order-demo">
+  <style>
+    .order-demo{margin:28px 0;padding:20px;background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;scroll-margin-top:68px;break-inside:avoid}
+    .order-demo figcaption{font-size:18px;font-weight:700;margin-bottom:10px}
+    .order-demo input{display:block;width:100%;margin:14px 0 22px;accent-color:var(--accent)}
+    .order-demo .result{display:grid;align-items:center;grid-template-columns:minmax(6em,auto) 1fr 4em;gap:12px;font-size:14px}
+    .order-demo .result b{font-variant-numeric:tabular-nums;text-align:right}
+    .order-demo .result i{height:10px;background:var(--border);border-radius:2px}
+    .order-demo .result i::before{content:"";display:block;height:100%;width:var(--share);background:var(--colour);border-radius:2px}
+    .order-demo p{margin:18px 0 0;font-size:14px;color:var(--fg-dim)}
+  </style>
+  <figcaption>订单不变，甲多打开几次新版会怎样？</figcaption>
+  <label for="event-count">甲的使用次数　<strong id="times">3</strong> 次</label>
+  <input type="range" min="1" max="10" step="1" value="3" id="event-count">
+  <div class="result">
+    <span>直接关联</span><i style="--colour:#db9049"></i><b id="joined">130 元</b>
+    <span>按金额去重</span><i style="--colour:var(--fg-dim)"></i><b>50 元</b>
+    <span>按订单统计</span><i style="--colour:var(--accent)"></i><b>70 元</b>
+  </div>
+  <p id="difference" aria-live="polite"></p>
+  <script>
+    (() => {
+      const slider = document.getElementById('event-count');
+      const bars = document.querySelectorAll('#order-demo .result i');
+      const scale = Number(slider.max) * 30 + 40;
+      function compare() {
+        const n = slider.valueAsNumber;
+        const joined = n * 30 + 40;
+        document.getElementById('times').textContent = n;
+        document.getElementById('joined').textContent = joined + ' 元';
+        [joined, 50, 70].forEach((value, i) => bars[i].style.setProperty('--share', (value / scale * 100) + '%'));
+        document.getElementById('difference').textContent = n === 1
+          ? '每人只有一条事件，两种算法碰巧对得上。试着增加甲的使用次数。'
+          : '直接关联把 A01 算了 ' + n + ' 次，多计 ' + (joined - 70) + ' 元。乙的两笔同额订单仍然都要算。';
+      }
+      slider.addEventListener('input', compare);
+      compare();
+    })();
+  </script>
+</figure>
+
+
+<p>一条可行的改法是从订单出发，对每笔订单只问一次“这个人有新版使用记录吗”。输入的两张表已经限定了日期和版本。</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">paid_orders</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">user_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">payers</span><span class="p">,</span>
+<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span>
+<span class="w">      </span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">e</span>
+<span class="w">      </span><span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">user_id</span>
+<span class="w">  </span><span class="p">);</span>
+</code></pre></div>
+
+<p>这次得到 <strong>3 笔实付订单、2 位付费用户、70 元</strong>。甲再多打开十次，订单不变，收入也应该不变。前提是订单表本身每个订单号只有一行。如果系统保存的是多次支付状态变更，还得先确定哪条记录代表结算结果。</p>
+<h2 id="_3">四、把一次排查变成每天能用的工具<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>先让 Agent 跑一次只读查询。第二天换个人来，给他昨天的对话，他还得从头理解口径。给他一份口径说明、同一条查询和一组能复算的样本，他就能拿今天的数据再跑一次。</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>交给 Agent 的工具</th>
+<th>用它回答什么问题</th>
+<th>给下一步留下什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指标说明和版本记录</td>
+<td>今天沿用哪一版口径？</td>
+<td>时间范围、人群、金额单位、排除项</td>
+</tr>
+<tr>
+<td>只读查询</td>
+<td>事件筛选出了谁？有几笔实付订单？</td>
+<td>汇总结果、重复订单数和数据截止时间</td>
+</tr>
+<tr>
+<td>测试与对账</td>
+<td>多一条事件，是否会多算一笔钱？</td>
+<td>样本预期值、实际值、失败原因</td>
+</tr>
+<tr>
+<td>文件和报表模板</td>
+<td>同事怎么复查昨天的结论？</td>
+<td>带日期的查询、检查结果和日报草稿</td>
+</tr>
+<tr>
+<td>调度和通知</td>
+<td>哪一版报表可以发给谁？</td>
+<td>发布记录，失败时的排查入口</td>
+</tr>
+</tbody>
+</table></div>
+<p>查数和通知可以分开。排查一笔订单时只需要看关联次数，生成日报也只需要汇总。等范围和结果都核过，再由单独的发布步骤把摘要交给约定的收件人。</p>
+<p>文件系统在这里还有一个用处。Agent 只需在会话里记住本次运行的目录和结论。有人追问“为什么跟上周不一样”，它可以按日期取回当时用的口径与查询，逐项比较。</p>
+<h2 id="_4">五、一份能交接的日报长什么样？<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p>试着把同一张表交给两个人。业务同事需要先知道能否据此行动，复核的人需要能追到数字。用刚才的样本，日报可以这样写。</p>
+<blockquote>
+<p><strong>新版用户日报 · 模拟草稿</strong></p>
+<p>昨天有 3 人使用过新版，2 人实付，合计 3 笔、70 元。另有 1 笔零元试用，已排除。</p>
+<p>旧查询得出 130 元。订单 A01 匹配了 3 条使用事件，多算 60 元。改为按订单检查用户是否入选后，金额与逐单相加一致。</p>
+<p>这个口径覆盖该人群当天的所有实付订单。若要回答“在新版里付了多少钱”，还需要付款时的版本记录。</p>
+</blockquote>
+<p>再给它两个测试。把乙的第二笔 20 元订单拿掉，收入应降到 50 元。把丙的试用单改成 10 元的实付单，其他数据恢复原样，付费人数应升到 3，收入应升到 80 元。这两处变化分别检验了同额订单和试用单的处理。</p>
+<h2 id="_5">六、哪些事情可以交给持续集成？<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<p>同期项目在 5 月 19 日修过一次事件关联导致的收入重复计算。5 月 21 日的记录包括日报生成、归档和通知。5 月 22 日又加入 SQL 口径检查，后来的 SmallWOD 分享也讲到了这一步。</p>
+<p>把容易漏掉的条件写进持续集成（CI），可以在查询改动时提醒开发者。静态检查能发现某些过滤条件漏写，却很难单凭语句知道为什么乙的两笔 20 元都要算。上面的样本就能补上这一点。<strong>让每一个曾经算错的数字，都有一个能再次触发错误的小例子。</strong></p>
+<p>还要留一个出口给人。假如产品团队决定把“用过新版”改成“在新版付款”，测试全绿也不能替团队做这个决定。先更新指标说明，给跨版本付款补一个样本，再改查询和日报标题。</p>
+<h2 id="_6">七、换到你自己的工作里<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<p>找一张你上周手工改过的报表。把改动前后的结果并排摆好，圈出能解释差异的最少几行数据。问自己，Agent 缺的是哪一件工具？可能是读到口径说明的权限，可能是一条能追到订单的查询，也可能只是一个能让它发现自己算错了的例子。</p>
+<p>先把这一个例子跑通。明天再来一张表，让 Agent 用同样的办法发现同样的问题。这时，你交出去的才是一件可以反复做的工作。</p>
+</main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('ep2-theme');
+  if(saved) root.setAttribute('data-theme',saved);
+  function currentTheme(){
+    return root.getAttribute('data-theme')
+      || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  }
+  document.getElementById('theme-btn').addEventListener('click',function(){
+    var next=currentTheme()==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    localStorage.setItem('ep2-theme',next);
+    this.textContent=next==='dark'?'☀ 亮色':'☾ 暗色';
+  });
+  document.getElementById('theme-btn').textContent=currentTheme()==='dark'?'☀ 亮色':'☾ 暗色';
+
+  var sb=document.querySelector('.sidebar');
+  var mb=document.getElementById('menu-btn');
+  mb.addEventListener('click',function(){sb.classList.toggle('open')});
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){if(innerWidth<=1080)sb.classList.remove('open')});
+  });
+
+  // scroll progress
+  var bar=document.querySelector('.progress');
+  // scroll spy
+  var links={},heads=[];
+  document.querySelectorAll('.toc a').forEach(function(a){
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    var el=document.getElementById(id);
+    if(el){links[id]=a;heads.push(el);}
+  });
+  var ticking=false;
+  function onScroll(){
+    if(ticking)return; ticking=true;
+    requestAnimationFrame(function(){
+      var h=document.documentElement;
+      bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+      var cur=null;
+      for(var i=0;i<heads.length;i++){
+        if(heads[i].getBoundingClientRect().top<=120) cur=heads[i]; else break;
+      }
+      for(var k in links) links[k].classList.remove('active');
+      if(cur&&links[cur.id]){
+        var a=links[cur.id]; a.classList.add('active');
+        var r=a.getBoundingClientRect(), sr=sb.getBoundingClientRect();
+        if(r.top<sr.top+40||r.bottom>sr.bottom-40) a.scrollIntoView({block:'center'});
+      }
+      ticking=false;
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

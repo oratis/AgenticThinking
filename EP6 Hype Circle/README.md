@@ -9,16 +9,20 @@
 ## 使用
 
 - [演示稿](EP6-Hype-Circle.pptx) 共 25 页（含封面），用 Keynote 或 PowerPoint 直接打开。每一页的文字、线条、曲线和图形都是原生对象，可以逐个选中修改。在 Keynote 里另存一次即得到 `.key` 文件。
+- [PDF](EP6-Hype-Circle.pdf) 是 2026 年 11 月 18 日从 Keynote 导出的 25 页版本，适合直接阅读和打印。
 - [离线预览](EP6-Hype-Circle.html) 用浏览器打开，左右方向键翻页，N 显示备注，R 切换连续阅读。
 - [逐页讲稿](EP6-Hype-Circle.md) 与演示稿的演讲者备注一致，页面上只留关键词，展开的内容都在这里。
-- [独立文章](Hype-Circle-article.md) 是上一版演示稿配套的报刊文章，尚未随本版更新。
 - [JPG 海报](cover.jpg) 和 [PNG 海报](cover.png)。
 
 字体使用 macOS 自带的 PingFang SC 和 Baskerville。第 1 页的 Gartner Hype Cycle for Agentic AI（2026 年 4 月）是按原图重绘的可编辑版本，原图保存在 [src/deck](src/deck/gartner-agentic-ai-2026.png)。
 
+## 早期版本
+
+[22 页 Keynote](archive/EP6-Hype-Circle-22.key) 与[配套文章](Hype-Circle-article.md)保留了改版前的内容。两版的开场和页序不同，当前逐页讲稿对应上方的 25 页演示稿。
+
 ## 待核实
 
-第 4 页“2027 年全球 AI 推理成本 25 万亿美元，超过美国 GDP”没有找到公开出处，页面上带有“数据待核实”标记，上台前请确认或替换。
+正文第 4 页（含封面的 PDF 第 5 页）“2027 年全球 AI 推理成本 25 万亿美元，超过美国 GDP”没有找到公开出处，页面上带有“数据待核实”标记。引用前请核对。
 
 ## 重新生成
 
