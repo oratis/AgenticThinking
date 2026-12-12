@@ -1,88 +1,107 @@
 # 配图提示词
 
-全部配图由 Nano Banana 3（Vertex AI 模型 `gemini-nano-banana-3`）生成，分辨率 2K，再压缩到 1600px 宽放进 [images](images/)。需要重画某一张时，把对应提示词原样发给模型即可；画幅比例写在标题后。
+全部配图由 Nano Banana 3（Vertex AI 模型 `gemini-nano-banana-3`）生成，分辨率 2K，再压缩到长边 1600px 放进 [images](images/)。封面另裁成 2.35:1 的 `00-cover.jpg` 和 1:1 的 `00-cover-square.jpg`。需要重画某一张时，把对应提示词原样发给模型即可；画幅比例写在标题后。
 
 ## 00-cover · 21:9
 
 ```text
-A wide panoramic landscape engraving. The mountain ridge is shaped exactly like a hype-cycle curve: a gentle rise on the left, a needle-sharp summit at about one third of the width, a long plunge into a deep misty valley, then a slow gentle slope rising again toward the right. On the very summit perches a crowded, lantern-lit old Beijing teahouse, a two-storey wooden building with upturned eaves, packed with tiny gesticulating figures in a mix of Victorian frock coats and Chinese long gowns, hats thrown in the air. The valley below is dark and quiet. The single acid-green accent: one luminous line tracing the whole ridge curve from left to right. Leave calm empty sky over the right third.
+A wide panoramic composition. Across the upper half runs one smooth hype-cycle curve drawn like a glowing oscilloscope trace: a gentle rise on the left, a needle-sharp peak at about one third of the width, a deep plunge into a trough, then a slow rising slope that levels into a plateau on the right. A thin horizontal line across the exact middle of the image acts like a still water surface, and below it the same curve appears mirrored upside down as a faint dotted reflection, so the peak becomes the deepest point and the trough becomes a hill. A tiny off-white human figure stands on the peak of the upper curve, looking down into the trough; its reflection hangs upside down below the line. The upper curve is the acid-green element; the reflection is a faint off-white dotted line. Small tick marks without numbers along the edges. Keep the right third calm and mostly empty.
 
-Style: a hand-engraved illustration in the manner of 19th-century serialized-novel plates: fine black ink cross-hatching and stippling on warm cream paper (#F3EEE2), rich tonal shading, humane and gently humorous character drawing. Exactly ONE accent color, luminous acid green (#A6FF3F), used sparingly only on the key element named below; everything else is black ink on cream. No text, no letters, no numbers, no signature, no watermark, no frame.```
+Style: a precise geek-technical illustration in the look of an engineering blueprint crossed with an oscilloscope screen. Near-black background (#0B0C0B) with a faint dark-grey millimetre grid. Everything is drawn in thin, crisp, even-weight line art: wireframes, isometric outlines, contour lines, with small tick marks and dimension lines as decoration. Exactly two inks: luminous acid green (#A6FF3F) only for the key element named below, and a muted off-white (#D9DAD2) for everything else. No other colors, no photographic texture, no glossy 3D render look, no gradients except a faint glow around the green lines. Clean, intelligent, dryly witty. No text, no letters, no numbers, no logos, no watermark, no frame.
+```
 
-## 01-teahouse · 3:2
-
-```text
-Interior of a bustling old Beijing teahouse at the height of a craze. Square wooden tables, lidded porcelain teacups, birdcages hanging from the beams, a stout cheerful keeper pouring from a long-spouted copper kettle. Customers, some in Chinese long gowns and some in Victorian waistcoats and top hats, wave papers and point excitedly at a big hand-drawn chart pinned to the wall whose line shoots steeply upward; that rising line is the single acid-green accent. On a wooden pillar hangs a vertical cream paper strip with four bold black Chinese brush characters reading exactly, top to bottom: 莫谈毛利. In a far corner a thin man in a patched coat sits alone with an abacus, ignored by everyone.
-
-Style: a hand-engraved illustration in the manner of 19th-century serialized-novel plates: fine black ink cross-hatching and stippling on warm cream paper (#F3EEE2), rich tonal shading, humane and gently humorous character drawing. Exactly ONE accent color, luminous acid green (#A6FF3F), used sparingly only on the key element named below; everything else is black ink on cream. No text except the four characters specified, no signature, no watermark, no frame.```
-
-## 02-hype-cycle · 16:9
+## 01-hype-cycle · 16:9
 
 ```text
-A classic hype-cycle chart. A thin vertical axis labeled 期望 and a horizontal axis labeled 时间. One smooth black curve rises steeply from the lower left to a sharp peak, falls into a deep trough, then climbs a gentle slope and levels into a plateau on the right. Five small phase labels sit beneath the curve in order from left to right, exactly: 技术萌芽期, 期望膨胀期, 幻灭低谷期, 复苏爬升期, 生产成熟期. At the start of the curve a small tick with the label 2022.11.30 ChatGPT. Near the peak a cluster of tiny black dots with three small labels: Agentic AI, AI Coding Agents, MCP. Right at the summit one luminous acid-green dot with a short leader line and the label 我们在这里. The acid-green dot is the only colored element.
+A classic hype-cycle chart. A thin vertical axis labeled 期望 and a horizontal axis labeled 时间. One smooth off-white curve rises steeply from the lower left to a sharp peak, falls into a deep trough, then climbs a gentle slope and levels into a plateau on the right. Five small phase labels sit beneath the curve in order from left to right, exactly: 技术萌芽期, 期望膨胀期, 幻灭低谷期, 复苏爬升期, 生产成熟期. At the start of the curve a small tick with the label 2022.11.30 ChatGPT. Near the peak a cluster of tiny off-white dots with three small labels: Agentic AI, AI Coding Agents, MCP. Right at the summit one glowing acid-green dot with a short leader line and the label 我们在这里. The acid-green dot is the only colored element.
 
-Style: a clean editorial infographic drawn like a refined ink plate on warm cream paper (#F3EEE2): crisp black hand-inked lines, generous empty space, flat, calm. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC, black, perfectly legible, every Chinese character rendered correctly. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.```
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
 
-## 03-two-roads · 16:9
-
-```text
-A split engraving: two scenes facing each other across a thin vertical divide. LEFT: a grand but gloomy Western aristocratic mansion hall, liveried servants carrying ornate chests overflowing with gleaming microchips and silicon wafers toward a gilded carriage; every chandelier and candle is dark and unlit, the nobles squint and grope in near darkness. RIGHT: a lively crowded old Beijing courtyard compound (a da-za-yuan with grey tiled roofs, a big locust tree, laundry lines) where ordinary craftspeople in plain cotton jackets freely hand each other open toolboxes and blueprints, workbenches out in the open, electric bulbs blazing everywhere, power pylons and wires overhead humming with electricity; but the small wooden drawers marked with a tiny drawing of a chip stand nearly empty. The single acid-green accent: the electric glow running along the power lines and bulbs on the right.
-
-Style: a hand-engraved illustration in the manner of 19th-century serialized-novel plates: fine black ink cross-hatching and stippling on warm cream paper (#F3EEE2), rich tonal shading, humane and gently humorous character drawing. Exactly ONE accent color, luminous acid green (#A6FF3F), used sparingly only on the key element named below; everything else is black ink on cream. No text, no letters, no numbers, no signature, no watermark, no frame.```
-
-## 04-menu-eaten · 4:3
+## 02-two-roads · 16:9
 
 ```text
-A whimsical engraving. A small fussy shop assembled from many mismatched bolted-together parts like flat-pack furniture: a cash box, a padlocked door, a filing cabinet, a postbox, a little printing press, a crank-handled camera. Towering over it is an enormous serene giant made entirely of soft flowing light and mist: a smooth, beardless, ageless, androgynous face with calm closed-lipped smile, no hat, no beard, no costume, clearly not Santa Claus and not an old man. With one hand the giant lifts the whole shop between two fingers as if about to swallow it; with the other hand it simply passes a beautifully illustrated restaurant menu, full of tiny drawings of dishes, directly to a delighted diner at a cafe table. The tiny shopkeeper clinging to the roof stares up aghast. The giant's glow is the single acid-green accent.
+A split technical schematic with a thin vertical divider in the middle. LEFT panel: one huge, ornate, finely detailed isometric wireframe of a single giant AI accelerator chip mounted in a server rack, connected by a long cable to a small light bulb that is drawn dim, with broken dashed outlines as if flickering. RIGHT panel: many small, simple open boxes linked into a wide mesh network, plugged into a power station with transmission towers whose wires glow brightly; inside the mesh there is only one small chip, and several chip slots are drawn as empty dashed outlines. Labels exactly: above the left panel 美国 · 贵族式; under the left panel 缺电; above the right panel 中国 · 平民式; under the right panel 少芯. The acid-green element: the glowing power lines and the network links on the right side.
 
-Style: a hand-engraved illustration in the manner of 19th-century serialized-novel plates: fine black ink cross-hatching and stippling on warm cream paper (#F3EEE2), rich tonal shading, humane and gently humorous character drawing. Exactly ONE accent color, luminous acid green (#A6FF3F), used sparingly only on the key element named below; everything else is black ink on cream. No text, no letters, no numbers, no signature, no watermark, no frame.```
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
 
-## 05-triangle · 4:3
-
-```text
-An equilateral triangle drawn in black. Three vertex labels, exactly: 好 at the top, 快 at the bottom left, 省 at the bottom right. Each edge carries a short label placed outside the triangle next to it: the left edge (between 好 and 快) reads 又好又快，就贵; the right edge (between 好 and 省) reads 又好又省，就慢; the bottom edge (between 快 and 省) reads 又快又省，就差. In the center of the triangle, large acid-green text: 三选二. The center text is the only colored element.
-
-Style: a clean editorial infographic drawn like a refined ink plate on warm cream paper (#F3EEE2): crisp black hand-inked lines, generous empty space, flat, calm. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC, black, perfectly legible, every Chinese character rendered correctly. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.```
-
-## 06-layers · 4:3
+## 03-inversion-map · 16:9
 
 ```text
-Three horizontal slabs stacked in a clean isometric view with small gaps between them. Top slab, medium thickness, labeled Model with a small note 路由 · 快速 灵活 稳定. Middle slab, very thick and solid, filled acid green, labeled Context with a small note 壁垒在这里. Bottom slab, paper thin, labeled Tool with a small note 很薄 · 当天就被复制. Labels sit to the right of each slab. The middle slab is the only colored element.
+A top-down topographic contour map of a deep valley, drawn with thin off-white contour lines, like a hacker's hiking map. Scattered across the valley floor are four hazard markers, each a small off-white skull icon inside a circle, each with one short label beside it, exactly: 单一模型, 薄工具层, 无人付费, Token 黑洞. One dotted acid-green path winds safely between all four hazards, from the left edge (small label 峰顶) to the right edge (small label 爬坡). In the top-left corner a small rectangular tag with the label 反过来想. The dotted path is the only green element.
 
-Style: a clean editorial infographic drawn like a refined ink plate on warm cream paper (#F3EEE2): crisp black hand-inked lines, generous empty space, flat, calm. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC, black, perfectly legible, every Chinese character rendered correctly. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.```
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
 
-## 07-millstones · 4:3
-
-```text
-A dramatic engraving of two colossal stone millstones grinding together. The upper stone is carved with circuit traces and an old film-camera emblem; the lower stone is carved with rows of tiny spectators watching glowing screens. Caught in the narrow gap between them, a crowd of little craftsmen in aprons hold up hammers, brushes and tiny inventions; beside each craftsman an identical copy of his invention has already appeared in a rival's hands. Off to one side a few figures climb a ladder out of the gap toward a busy marketplace where makers and audiences meet; that ladder and path are the single acid-green accent.
-
-Style: a hand-engraved illustration in the manner of 19th-century serialized-novel plates: fine black ink cross-hatching and stippling on warm cream paper (#F3EEE2), rich tonal shading, humane and gently humorous character drawing. Exactly ONE accent color, luminous acid green (#A6FF3F), used sparingly only on the key element named below; everything else is black ink on cream. No text, no letters, no numbers, no signature, no watermark, no frame.```
-
-## 08-poor-relation · 3:2
+## 04-model-eats-app · 4:3
 
 ```text
-Late at night after a grand banquet. A long table littered with empty glasses, toppled champagne bottles, burnt-down candles, streamers and crumpled pages of grand speeches; the gilded guests have all gone and the coat stand is empty. Alone at the far end, a modest bespectacled clerk in a patched coat sits by a single candle, patiently tallying the bill on a wooden abacus. The abacus beads are the single acid-green accent. Warm, gently comic, a little melancholy.
+On the left, a small fussy smartphone app shown as an exploded-view isometric diagram: its screen shows a photographed restaurant menu, and around it float the many bolted-together parts it needed: a card payment terminal, a padlock, a database cylinder, a globe, a small server rack, all tied together by tangled cables, screws and bolts. On the right, towering over it, an enormous calm sphere made of a dense neural-network wireframe mesh opens like a mouth and draws the entire app and all of its parts into itself in a gentle spiral stream. From the far side of the sphere, one clean restaurant menu emerges with small drawings of dishes overlaid beside each line. The neural-network sphere is the acid-green element.
 
-Style: a hand-engraved illustration in the manner of 19th-century serialized-novel plates: fine black ink cross-hatching and stippling on warm cream paper (#F3EEE2), rich tonal shading, humane and gently humorous character drawing. Exactly ONE accent color, luminous acid green (#A6FF3F), used sparingly only on the key element named below; everything else is black ink on cream. No text, no letters, no numbers, no signature, no watermark, no frame.```
+Style: a precise geek-technical illustration in the look of an engineering blueprint crossed with an oscilloscope screen. Near-black background (#0B0C0B) with a faint dark-grey millimetre grid. Everything is drawn in thin, crisp, even-weight line art: wireframes, isometric outlines, contour lines, with small tick marks and dimension lines as decoration. Exactly two inks: luminous acid green (#A6FF3F) only for the key element named below, and a muted off-white (#D9DAD2) for everything else. No other colors, no photographic texture, no glossy 3D render look, no gradients except a faint glow around the green lines. Clean, intelligent, dryly witty. No text, no letters, no numbers, no logos, no watermark, no frame.
+```
 
-## 09-venn · 1:1
-
-```text
-Three overlapping circles in a classic Venn arrangement, thin black outlines. Top circle labeled 注意力 with small note 易被劫持. Bottom-left circle labeled 时间 with small note 无法储存. Bottom-right circle labeled 精力 with small note 可以恢复. In the overlap of only the top and bottom-left circles: label 忙而低效. In the overlap of only the top and bottom-right circles: label 焦点浪费. In the overlap of only the two bottom circles: label 精力耗散. The small central region where all three overlap is filled acid green, with a leader line to the label 真正的产出. The center is the only colored element.
-
-Style: a clean editorial infographic drawn like a refined ink plate on warm cream paper (#F3EEE2): crisp black hand-inked lines, generous empty space, flat, calm. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC, black, perfectly legible, every Chinese character rendered correctly. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.```
-
-## 10-matrix · 1:1
+## 05-complement-test · 4:3
 
 ```text
-A 2x2 matrix of four equal square cells with thin black borders. Column headers above the grid: left column 可言传, right column 可意会，不可言传. Row headers to the left of the grid: top row 人类已知, bottom row 人类未知. Cells: top-left cell shaded light grey, text 书本知识 with small note AI 擅长 · 价值下降. Top-right cell text 只可意会的体验 with small note 价值保鲜. Bottom-left cell shaded light grey, text AI 启发的创新 with small note 人机混合. Bottom-right cell outlined with a thick acid-green border, text 无中生有的创新 with small note 0 → 1. The acid-green border is the only colored element.
+A simple line chart. Horizontal axis with an arrow, labeled 模型能力. Vertical axis with an arrow, labeled 产品价值. Two curves start from the same point near the lower left. One curve rises ever more steeply toward the upper right; it is acid green and labeled at its end 互补品. The other curve rises a little, then bends over and falls until it touches the horizontal axis on the right; it is an off-white dashed line and labeled at its end 替代品. Where the dashed curve touches the axis, a small off-white cross marker with the label 被模型吃掉. In the top-left corner, a small monospace label: 模型 ×10，你还在吗？ The rising curve is the only green element.
 
-Style: a clean editorial infographic drawn like a refined ink plate on warm cream paper (#F3EEE2): crisp black hand-inked lines, generous empty space, flat, calm. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC, black, perfectly legible, every Chinese character rendered correctly. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.```
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
 
-## 11-dawn · 16:9
+## 06-triangle-router · 4:3
 
 ```text
-Dawn after the crowd has gone: the same old Beijing teahouse on a mountain summit, now quiet, benches stacked, streamers and torn papers on the floor. A keeper in a simple long gown calmly pours a pot of tea for a single weary traveler with a pack who has just arrived. Through the wide-open doorway: a long misty valley below and a gentle slope rising toward far hills where the sun is coming up. The thin rim of the rising sun is the single acid-green accent.
+An equilateral triangle in thin off-white lines. Vertex labels exactly: 效果 at the top, 速度 at the bottom left, 成本 at the bottom right. Each edge has a short label placed outside the triangle next to it: the left edge (between 效果 and 速度) reads 又好又快 → 贵; the right edge (between 效果 and 成本) reads 又好又省 → 慢; the bottom edge (between 速度 and 成本) reads 又快又省 → 差. At the center of the triangle, a small rounded rectangle labeled Router, with three short arrows pointing toward the three edges; the Router box and its arrows are the acid-green element. Below the triangle, centered, a small label: 只能三选二.
 
-Style: a hand-engraved illustration in the manner of 19th-century serialized-novel plates: fine black ink cross-hatching and stippling on warm cream paper (#F3EEE2), rich tonal shading, humane and gently humorous character drawing. Exactly ONE accent color, luminous acid green (#A6FF3F), used sparingly only on the key element named below; everything else is black ink on cream. No text, no letters, no numbers, no signature, no watermark, no frame.```
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
 
+## 07-layers · 4:3
+
+```text
+A stack of three horizontal slabs in clean isometric perspective, one above another with small gaps. Top slab: thin, off-white outline, labeled Model, with a side note to its right: Router · 快、灵活、稳. Middle slab: very thick and solid, filled acid green, labeled Context, side note: 壁垒在这里. Bottom slab: paper-thin, drawn with an off-white dashed outline, labeled Tool, side note: 当天就被复制. The thick middle slab is the only green element.
+
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
+
+## 08-squeeze · 4:3
+
+```text
+An isometric mechanical press drawn in thin off-white lines. A heavy upper plate labeled 模型层 presses down; a heavy lower plate labeled 商业化层 pushes up; between them a thin, cracked, crushed layer labeled 工具层, with small fragments flying out of its sides. Two bold arrows show the plates converging. On the side, a small round gauge whose needle rests at the far left at zero, labeled 毛利. The crushed middle layer is the acid-green element.
+
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
+
+## 09-10x-filter · 4:3
+
+```text
+A vertical flowchart. Top: a rounded box labeled 一个场景. An arrow goes down to a diamond labeled 现在有人付费吗？ From this diamond an arrow to the right labeled 否 leads to a box labeled 不做. An arrow down labeled 是 leads to a second diamond labeled Agent 能好 10 倍吗？ From it an arrow to the right labeled 否 leads to another box labeled 不做. An arrow down labeled 是 leads to a final box labeled 做, which is filled acid green. Everything else is thin off-white lines.
+
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
+
+## 10-venn · 1:1
+
+```text
+A three-circle Venn diagram in thin off-white lines. Circle labels outside each circle, exactly: 时间 (top circle), 注意力 (bottom-left circle), 精力 (bottom-right circle). Pairwise overlap labels, exactly: overlap of 时间 and 注意力 reads 忙而低效; overlap of 注意力 and 精力 reads 焦点浪费; overlap of 时间 and 精力 reads 精力耗散. The small central region where all three overlap is filled acid green and labeled 产出. Below the diagram, centered, a small monospace label: 产出 = 时间 AND 注意力 AND 精力. The center is the only green element.
+
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
+
+## 11-matrix · 1:1
+
+```text
+A two-by-two matrix. Column headers above the grid, exactly: 可言传 (left) and 可意会不可言传 (right). Row headers to the left of the grid, exactly: 人类已知 (top) and 人类未知 (bottom). Cell labels: top-left 书本知识 · AI 擅长 · 价值下降, and this cell is filled with dim grey diagonal hatching; top-right 体验知识 · 价值保鲜, and this cell is outlined and filled in acid green; bottom-left AI 启发的创新; bottom-right 无中生有的创新. The top-right cell is the only green element.
+
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
+
+## 12-watts · 16:9
+
+```text
+A scale comparison. On the far left, a small, delicate wireframe human brain glowing acid green, with a small label beneath it: 20 W. Filling most of the right side, an enormous isometric wireframe data center campus in off-white lines: rows of server halls, cooling towers and transmission towers running off the right edge, with a label above it: ~1 GW. Between the brain and the campus, a long thin dimension line with arrow heads at both ends, labeled 相差约 5000 万倍. The brain is the only green element.
+
+Style: a clean technical diagram, like a well-designed engineering slide on a dark terminal. Near-black background (#0B0C0B) with a very faint dark-grey grid. Thin crisp off-white (#D9DAD2) lines and labels. Exactly ONE accent color, luminous acid green (#A6FF3F), only on the element named below. Typography: a clean modern Chinese sans-serif similar to PingFang SC for Chinese, and a monospace font similar to JetBrains Mono for Latin letters and digits; perfectly legible, every Chinese character rendered correctly. Generous negative space, flat, no 3D shading, no gradients. Use ONLY the labels listed below, written exactly as given, and no other text: no title, no caption, no watermark.
+```
