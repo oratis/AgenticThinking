@@ -19,6 +19,8 @@
 
 六期 HTML 都可下载后离线打开。EP02 原稿尚未找到，补编依据见[本期说明](EP2%20Tools%20as%20Extension/README.md)。EP04、EP05 沿用本地归档的期号和题名，EP03 讲义末尾保留当时的预告。
 
+另有 [GTM101](GTM101/) 系列课程，内容单独存放在该文件夹。第一期：[增长第一性原理](GTM101/EP1%20增长第一性原理/)。
+
 ---
 
 ## EP06 · Hype Circle
@@ -29,7 +31,7 @@
 
 从 ChatGPT 时刻和 Gartner Hype Cycle 出发：我们正站在期望膨胀的顶点，中国开源 AI 正在缩短这个阶段。低谷期只有坚持改进产品、把毛利当生命线的团队能活下来，后半场讨论产品、毛利、AI native 组织与个人怎么做。全套 25 页（含封面）以图形表达为主，要讲的话保存在演讲者备注。
 
-[可编辑演示稿](EP6%20Hype%20Circle/EP6-Hype-Circle.pptx) · [PDF](EP6%20Hype%20Circle/EP6-Hype-Circle.pdf) · [离线预览](EP6%20Hype%20Circle/EP6-Hype-Circle.html) · [逐页讲稿](EP6%20Hype%20Circle/EP6-Hype-Circle.md) · [分享海报](EP6%20Hype%20Circle/cover.jpg)
+[可编辑演示稿](EP6%20Hype%20Circle/EP6-Hype-Circle.pptx) · [PDF](EP6%20Hype%20Circle/EP6-Hype-Circle.pdf) · [离线预览](EP6%20Hype%20Circle/EP6-Hype-Circle.html) · [逐页讲稿](EP6%20Hype%20Circle/EP6-Hype-Circle.md) · [公众号文章](EP6%20Hype%20Circle/wechat/Hype-Circle-wechat.md) · [分享海报](EP6%20Hype%20Circle/cover.jpg)
 
 早期版本另存为 [22 页 Keynote](EP6%20Hype%20Circle/archive/EP6-Hype-Circle-22.key) 和[配套文章](EP6%20Hype%20Circle/Hype-Circle-article.md)。引用推理成本预测前请先看[核实说明](EP6%20Hype%20Circle/README.md#待核实)。
 
