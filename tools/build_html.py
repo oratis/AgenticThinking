@@ -1,19 +1,42 @@
 #!/usr/bin/env python3
-"""Build the self-contained EP3 HTML 讲义 from the master markdown."""
+"""Build the standalone EP01–EP03 handouts from their Markdown files."""
+import argparse
 import re
-import sys
-import html as _html
 from pathlib import Path
 
 import markdown
 from markdown.extensions.toc import TocExtension
+from pygments.formatters import HtmlFormatter
 
-SRC = Path(sys.argv[1])
-OUT = Path(sys.argv[2])
+EPISODES = {
+    "EP01": (
+        "Human as Foundation", "2026-05-08 14:00", "阅读版 · 含三处补编示例",
+        "从产品视频的脚本、拍摄计划和验收说起，人如何定义 Agent 要解决的问题。",
+    ),
+    "EP02": (
+        "Tools as Extension", "2026-05-21 14:00", "资料补编 · 模拟数据",
+        "用 Data Agent 的日报案例，复现订单重复计数，比较三种计算结果。",
+    ),
+    "EP03": (
+        "Model over Everything", "2026-07-28 11:00", "全文 ~5.5 万字",
+        "从 AI 历史到大模型全部核心概念、三大未来主线、以及 Cuddler 项目的 Model Router 设计方法论。分享人 Oratis。",
+    ),
+}
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("source", type=Path)
+parser.add_argument("output", type=Path)
+parser.add_argument("--episode", choices=EPISODES, help="Override the episode inferred from the filename")
+args = parser.parse_args()
+SRC, OUT = args.source, args.output
+# Preserve the original EP03 default for input files without an episode prefix.
+prefix = re.match(r"EP0?([123])-", SRC.name)
+episode = args.episode or (f"EP0{prefix[1]}" if prefix else "EP03")
+title, date, edition, description = EPISODES[episode]
+lead, keyword = title.rsplit(" ", 1)
 
 text = SRC.read_text(encoding="utf-8")
 
-# Strip the trailing centered HTML block's div wrapper issues (markdown handles raw html fine)
 md = markdown.Markdown(
     extensions=[
         "extra",          # tables, fenced_code, attr_list, footnotes, def_list
@@ -29,11 +52,7 @@ md = markdown.Markdown(
 body = md.convert(text)
 toc_html = md.toc
 
-from pygments.formatters import HtmlFormatter
 pyg_css = HtmlFormatter(style="monokai").get_style_defs(".codehilite")
-
-# --- Post-process: wrap top-level <h1> sections so we can style part dividers ---
-# Tag each h2 with a data-part attribute derived from the preceding h1 (best effort, cosmetic only).
 
 CSS = """
 *,*::before,*::after{box-sizing:border-box}
@@ -82,7 +101,8 @@ main{min-width:0;padding:56px 44px 140px;max-width:var(--maxw)}
 .brand .ttl em{font-style:normal;color:var(--accent)}
 .pill{display:inline-block;background:var(--accent);color:#04120a;font-weight:800;font-size:10px;
   letter-spacing:.09em;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:6px}
-:root[data-theme="light"] .pill,@media(prefers-color-scheme:light){.pill{color:#fff}}
+:root[data-theme="light"] .pill{color:#fff}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .pill{color:#fff}}
 
 /* ---------- toc ---------- */
 .toc-label{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--fg-faint);
@@ -94,11 +114,12 @@ main{min-width:0;padding:56px 44px 140px;max-width:var(--maxw)}
 .toc a:hover{color:var(--fg);background:var(--bg-soft)}
 .toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
 .toc>ul>li>a{font-weight:650;color:var(--fg);font-size:13.5px;margin-top:9px}
+.sidebar a{border-bottom:0;text-wrap:balance}
 .toc ul ul a{padding-left:20px;font-size:12.5px;color:var(--fg-faint)}
 .toc ul ul ul{display:none}
 
 /* ---------- typography ---------- */
-h1,h2,h3,h4{line-height:1.28;letter-spacing:-.015em;scroll-margin-top:26px}
+h1,h2,h3,h4{line-height:1.28;letter-spacing:-.015em;scroll-margin-top:68px;text-wrap:balance}
 h1{font-size:clamp(28px,4.4vw,40px);font-weight:850;margin:0 0 26px;padding-bottom:16px;
   border-bottom:2px solid var(--accent)}
 main>h1:not(:first-child){margin-top:88px}
@@ -132,10 +153,9 @@ pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;
   padding:16px 18px;overflow-x:auto;margin:20px 0;font-size:13px;line-height:1.6;
   box-shadow:var(--shadow)}
 pre code{background:none;border:0;padding:0;font-size:inherit;white-space:pre}
-.codehilite{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;
+.codehilite{background:#15181c;border:1px solid var(--border);border-radius:10px;
   margin:20px 0;overflow-x:auto;box-shadow:var(--shadow)}
 .codehilite pre{margin:0;border:0;box-shadow:none;background:none}
-:root[data-theme="light"] .codehilite,:root[data-theme="light"] pre{background:#f6f7f8}
 
 /* ---------- tables ---------- */
 .tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--border);border-radius:10px;
@@ -166,16 +186,18 @@ td code{font-size:.9em;white-space:nowrap}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .shell{grid-template-columns:1fr}
-  .sidebar{position:fixed;left:0;top:0;width:290px;z-index:40;transform:translateX(-100%);
+  .controls{top:0;right:0;left:0;height:56px;padding:0 15px;background:var(--bg);
+    align-items:center;justify-content:flex-end;border-bottom:1px solid var(--border)}
+  .sidebar{position:fixed;left:0;top:56px;height:calc(100% - 56px);width:290px;z-index:40;transform:translateX(-100%);
     transition:transform .22s;background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,.4)}
   .sidebar.open{transform:none}
-  main{padding:66px 22px 120px;max-width:none}
+  main{padding:80px 22px 120px;max-width:none}
   .menu-btn{display:block}
   h1{font-size:26px} h2{font-size:22px} h3{font-size:17.5px}
   body{font-size:15.5px}
 }
 @media (max-width:520px){
-  main{padding:62px 15px 100px}
+  main{padding:76px 15px 100px}
   th,td{padding:7px 9px;font-size:12.8px}
   pre,.codehilite{font-size:11.6px}
 }
@@ -191,6 +213,7 @@ td code{font-size:.9em;white-space:nowrap}
   main>h1:first-child{page-break-before:avoid}
   h2,h3{page-break-after:avoid}
   pre,table,blockquote{page-break-inside:avoid}
+  .codehilite,.codehilite span{background:white;color:black}
   a{color:#000;border:0}
   body{font-size:10.5pt;line-height:1.55}
 }
@@ -199,7 +222,7 @@ td code{font-size:.9em;white-space:nowrap}
 JS = """
 (function(){
   var root=document.documentElement;
-  var saved=localStorage.getItem('ep3-theme');
+  var saved=localStorage.getItem('@@THEME_KEY@@');
   if(saved) root.setAttribute('data-theme',saved);
   function currentTheme(){
     return root.getAttribute('data-theme')
@@ -208,7 +231,7 @@ JS = """
   document.getElementById('theme-btn').addEventListener('click',function(){
     var next=currentTheme()==='dark'?'light':'dark';
     root.setAttribute('data-theme',next);
-    localStorage.setItem('ep3-theme',next);
+    localStorage.setItem('@@THEME_KEY@@',next);
     this.textContent=next==='dark'?'☀ 亮色':'☾ 暗色';
   });
   document.getElementById('theme-btn').textContent=currentTheme()==='dark'?'☀ 亮色':'☾ 暗色';
@@ -258,13 +281,21 @@ def wrap_tables(h: str) -> str:
 
 
 body = wrap_tables(body)
+if episode == "EP02":
+    marker = "<!-- order-demo -->"
+    if body.count(marker) != 1:
+        raise ValueError(f"Expected one {marker} in {SRC}")
+    demo = (SRC.parent / "src" / "order-demo.html").read_text(encoding="utf-8")
+    body = body.replace(marker, demo)
+
+JS = JS.replace("@@THEME_KEY@@", f"ep{int(episode[2:])}-theme")
 
 meta = (
     '<div class="doc-meta">'
     '<span class="hi">分享人 Oratis</span>'
-    "<span>2026-07-28 11:00</span>"
-    "<span>Agentic Thinking EP03</span>"
-    "<span>全文 ~5.5 万字</span>"
+    f"<span>{date}</span>"
+    f"<span>Agentic Thinking {episode}</span>"
+    f"<span>{edition}</span>"
     "</div>"
 )
 
@@ -276,8 +307,8 @@ doc = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Model over Everything · Agentic Thinking EP03</title>
-<meta name="description" content="从 AI 历史到大模型全部核心概念、三大未来主线、以及 Cuddler 项目的 Model Router 设计方法论。分享人 Oratis。">
+<title>{title} · Agentic Thinking {episode}</title>
+<meta name="description" content="{description}">
 <style>{pyg_css}</style>
 <style>{CSS}</style>
 </head>
@@ -292,7 +323,7 @@ doc = f"""<!doctype html>
 <aside class="sidebar">
   <a class="brand" href="#top">
     <div class="kicker">Agentic Thinking</div>
-    <div class="ttl">Model over <em>Everything</em><span class="pill">EP03</span></div>
+    <div class="ttl">{lead} <em>{keyword}</em><span class="pill">{episode}</span></div>
   </a>
   <div class="toc-label">目录</div>
   <nav class="toc">{toc_html}</nav>
@@ -307,4 +338,4 @@ doc = f"""<!doctype html>
 """
 
 OUT.write_text(doc, encoding="utf-8")
-print(f"wrote {OUT} ({len(doc):,} bytes)")
+print(f"wrote {OUT} ({OUT.stat().st_size:,} bytes)")

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Human as Foundation · Agentic Thinking EP01</title>
+<meta name="description" content="从产品视频的脚本、拍摄计划和验收说起，人如何定义 Agent 要解决的问题。">
+<style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */</style>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#08090a; --bg-soft:#0f1113; --bg-card:#121517; --fg:#e8eaed; --fg-dim:#9aa0a6;
+  --fg-faint:#6b7075; --accent:#22e06b; --accent-dim:#149c48; --accent-soft:rgba(34,224,107,.11);
+  --border:#23272b; --border-soft:#1a1d20; --code-bg:#0d1013; --shadow:0 1px 3px rgba(0,0,0,.5);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:920px;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#fbfbfa; --bg-soft:#f4f5f4; --bg-card:#fff; --fg:#16181a; --fg-dim:#5b6166;
+    --fg-faint:#868c92; --accent:#0a8f3c; --accent-dim:#0a8f3c; --accent-soft:rgba(10,143,60,.09);
+    --border:#e2e5e7; --border-soft:#edeff0; --code-bg:#f6f7f8; --shadow:0 1px 2px rgba(0,0,0,.06);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08090a; --bg-soft:#0f1113; --bg-card:#121517; --fg:#e8eaed; --fg-dim:#9aa0a6;
+  --fg-faint:#6b7075; --accent:#22e06b; --accent-dim:#149c48; --accent-soft:rgba(34,224,107,.11);
+  --border:#23272b; --border-soft:#1a1d20; --code-bg:#0d1013; --shadow:0 1px 3px rgba(0,0,0,.5);
+}
+:root[data-theme="light"]{
+  --bg:#fbfbfa; --bg-soft:#f4f5f4; --bg-card:#fff; --fg:#16181a; --fg-dim:#5b6166;
+  --fg-faint:#868c92; --accent:#0a8f3c; --accent-dim:#0a8f3c; --accent-soft:rgba(10,143,60,.09);
+  --border:#e2e5e7; --border-soft:#edeff0; --code-bg:#f6f7f8; --shadow:0 1px 2px rgba(0,0,0,.06);
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum" 0}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:0;max-width:1360px;margin:0 auto}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;
+  border-right:1px solid var(--border-soft);padding:26px 18px 60px 24px;background:var(--bg)}
+.sidebar::-webkit-scrollbar{width:7px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+main{min-width:0;padding:56px 44px 140px;max-width:var(--maxw)}
+
+/* ---------- masthead ---------- */
+.brand{display:block;text-decoration:none;color:inherit;margin-bottom:22px}
+.brand .kicker{font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--fg-faint);font-weight:700}
+.brand .ttl{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-top:5px;line-height:1.3}
+.brand .ttl em{font-style:normal;color:var(--accent)}
+.pill{display:inline-block;background:var(--accent);color:#04120a;font-weight:800;font-size:10px;
+  letter-spacing:.09em;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:6px}
+:root[data-theme="light"] .pill{color:#fff}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .pill{color:#fff}}
+
+/* ---------- toc ---------- */
+.toc-label{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--fg-faint);
+  font-weight:700;margin:0 0 8px;padding-top:14px;border-top:1px solid var(--border-soft)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc>ul>li{margin:0}
+.toc a{display:block;text-decoration:none;color:var(--fg-dim);font-size:13.5px;line-height:1.45;
+  padding:5px 10px;border-radius:6px;border-left:2px solid transparent;transition:.13s}
+.toc a:hover{color:var(--fg);background:var(--bg-soft)}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.toc>ul>li>a{font-weight:650;color:var(--fg);font-size:13.5px;margin-top:9px}
+.sidebar a{border-bottom:0;text-wrap:balance}
+.toc ul ul a{padding-left:20px;font-size:12.5px;color:var(--fg-faint)}
+.toc ul ul ul{display:none}
+
+/* ---------- typography ---------- */
+h1,h2,h3,h4{line-height:1.28;letter-spacing:-.015em;scroll-margin-top:68px;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,40px);font-weight:850;margin:0 0 26px;padding-bottom:16px;
+  border-bottom:2px solid var(--accent)}
+main>h1:not(:first-child){margin-top:88px}
+h2{font-size:26px;font-weight:800;margin:60px 0 18px;padding-top:8px}
+h3{font-size:19px;font-weight:750;margin:38px 0 12px;color:var(--fg)}
+h4{font-size:16px;font-weight:700;margin:26px 0 9px;color:var(--fg-dim)}
+h2 .headerlink,h3 .headerlink,h1 .headerlink{opacity:0;color:var(--accent);text-decoration:none;
+  font-size:.6em;margin-left:.4em;transition:.15s}
+h1:hover .headerlink,h2:hover .headerlink,h3:hover .headerlink{opacity:.55}
+p{margin:0 0 16px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+strong{font-weight:700;color:var(--fg)}
+em{color:var(--fg-dim)}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin:5px 0}
+li>ul,li>ol{margin:5px 0}
+hr{border:0;border-top:1px solid var(--border);margin:52px 0}
+
+/* ---------- blockquote ---------- */
+blockquote{margin:22px 0;padding:14px 20px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;color:var(--fg)}
+blockquote p:last-child{margin-bottom:0}
+blockquote>p:first-child{margin-top:0}
+
+/* ---------- code ---------- */
+code{font-family:var(--mono);font-size:.855em;background:var(--code-bg);
+  padding:.14em .42em;border-radius:4px;border:1px solid var(--border-soft);
+  word-break:break-word}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;
+  padding:16px 18px;overflow-x:auto;margin:20px 0;font-size:13px;line-height:1.6;
+  box-shadow:var(--shadow)}
+pre code{background:none;border:0;padding:0;font-size:inherit;white-space:pre}
+.codehilite{background:#15181c;border:1px solid var(--border);border-radius:10px;
+  margin:20px 0;overflow-x:auto;box-shadow:var(--shadow)}
+.codehilite pre{margin:0;border:0;box-shadow:none;background:none}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--border);border-radius:10px;
+  box-shadow:var(--shadow);background:var(--bg-card)}
+table{border-collapse:collapse;width:100%;font-size:13.8px;line-height:1.55}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--border-soft);vertical-align:top}
+thead th{background:var(--bg-soft);font-weight:700;font-size:12.5px;letter-spacing:.01em;
+  color:var(--fg);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--accent-soft)}
+td code{font-size:.9em;white-space:nowrap}
+
+/* ---------- meta header ---------- */
+.doc-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+.doc-meta span{font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);
+  color:var(--fg-dim);background:var(--bg-soft)}
+.doc-meta span.hi{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
+
+/* ---------- controls ---------- */
+.controls{position:fixed;top:16px;right:18px;display:flex;gap:7px;z-index:50}
+.controls button{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;
+  border:1px solid var(--border);background:var(--bg-card);color:var(--fg-dim);cursor:pointer;
+  box-shadow:var(--shadow);transition:.14s}
+.controls button:hover{color:var(--accent);border-color:var(--accent)}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);width:0;z-index:60;transition:width .1s}
+.menu-btn{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .shell{grid-template-columns:1fr}
+  .controls{top:0;right:0;left:0;height:56px;padding:0 15px;background:var(--bg);
+    align-items:center;justify-content:flex-end;border-bottom:1px solid var(--border)}
+  .sidebar{position:fixed;left:0;top:56px;height:calc(100% - 56px);width:290px;z-index:40;transform:translateX(-100%);
+    transition:transform .22s;background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,.4)}
+  .sidebar.open{transform:none}
+  main{padding:80px 22px 120px;max-width:none}
+  .menu-btn{display:block}
+  h1{font-size:26px} h2{font-size:22px} h3{font-size:17.5px}
+  body{font-size:15.5px}
+}
+@media (max-width:520px){
+  main{padding:76px 15px 100px}
+  th,td{padding:7px 9px;font-size:12.8px}
+  pre,.codehilite{font-size:11.6px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--bg:#fff;--fg:#000;--fg-dim:#333;--border:#ccc;--border-soft:#e5e5e5;
+    --bg-soft:#f7f7f7;--bg-card:#fff;--code-bg:#f7f7f7;--accent:#0a7a34;--accent-soft:#f0faf3}
+  .sidebar,.controls,.progress{display:none}
+  .shell{display:block;max-width:none}
+  main{padding:0;max-width:none}
+  h1{page-break-before:always}
+  main>h1:first-child{page-break-before:avoid}
+  h2,h3{page-break-after:avoid}
+  pre,table,blockquote{page-break-inside:avoid}
+  .codehilite,.codehilite span{background:white;color:black}
+  a{color:#000;border:0}
+  body{font-size:10.5pt;line-height:1.55}
+}
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<div class="controls">
+  <button id="menu-btn" class="menu-btn">☰ 目录</button>
+  <button id="theme-btn">☾ 暗色</button>
+  <button onclick="window.print()">⎙ 打印</button>
+</div>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#top">
+    <div class="kicker">Agentic Thinking</div>
+    <div class="ttl">Human as <em>Foundation</em><span class="pill">EP01</span></div>
+  </a>
+  <div class="toc-label">目录</div>
+  <nav class="toc"><div class="toc">
+<ul>
+<li><a href="#agent">一、Agent 的承诺，和它没说的那一半</a></li>
+<li><a href="#vs">二、错误的问题 vs 正确的问题</a></li>
+<li><a href="#_1">三、问对问题 → 学习与内化 → 继续问对问题</a></li>
+<li><a href="#_2">四、案例：做一条视频，从哪里开始？</a></li>
+<li><a href="#ai">五、人需要更多的手，AI 也需要更多的手</a></li>
+<li><a href="#ai_1">六、案例：当 AI 有了更多的手，它能做什么？</a></li>
+<li><a href="#_3">七、跳出框架——发现问题，优化架构</a></li>
+<li><a href="#ai_2">八、案例：AI 是头痛医头的高手，人才是看整体的医生</a></li>
+<li><a href="#_4">九、结语：决定文章质量的，从来不是纸和笔</a></li>
+</ul>
+</div>
+</nav>
+</aside>
+<main id="top">
+<h1 id="agentic-thinking-human-as-foundation">Agentic Thinking - Human as Foundation<a class="headerlink" href="#agentic-thinking-human-as-foundation" title="Permanent link">¶</a></h1>
+<div class="doc-meta"><span class="hi">分享人 Oratis</span><span>2026-05-08 14:00</span><span>Agentic Thinking EP01</span><span>阅读版 · 含三处补编示例</span></div>
+<blockquote>
+<p><strong>阅读版</strong>　第四、六、八节各有一处原稿未附的材料。下文标明“补编示例”的三段为教学演示，原始对话和拍摄计划未收录。</p>
+</blockquote>
+<h2 id="agent">一、Agent 的承诺，和它没说的那一半<a class="headerlink" href="#agent" title="Permanent link">¶</a></h2>
+<p>"Agent"这个词，今天被赋予了几乎所有人对 AI 的期待：自主、主动、能闭环。你给它一个任务，它去想办法、调工具、跑流程、交结果。它不再是一个被动的回答器，而是一个能"代理你做事"的存在。</p>
+<p>这是一个迷人的承诺。但这个承诺背后有一个被悄悄省略的前提——</p>
+<p><strong>它替你做的，是"你的问题"。</strong></p>
+<p>那么问题来了：你的问题是什么？</p>
+<p>绝大多数人对这个问题的回答，比他们想象中要含混得多。我们以为自己知道自己想要什么，但当真正把它说给一个能干活的 Agent 听时，会发现我们说出来的，往往不是问题本身，而是问题的影子。</p>
+<p>Agent 越强，这个差距就越致命。一个慢、笨、不听话的工具，会逼你反复澄清自己；一个聪明、自主、高执行力的 Agent，会沿着你给的影子，一路狂奔到一个你不想去的地方。</p>
+<p>所以，在讨论 Agent 之前，我们得先讨论"人"。</p>
+<hr />
+<h2 id="vs">二、错误的问题 vs 正确的问题<a class="headerlink" href="#vs" title="Permanent link">¶</a></h2>
+<p>先看一个例子。</p>
+<p><strong>错误的问题：</strong> 我想赚 100 万。</p>
+<p><strong>正确的问题：</strong> 我有 1000 万本金，希望通过投资生息资产的方式，在 3 年内获得 100 万收益。我都有哪些选项？分别有哪些利弊？如何评估风险度？</p>
+<p>差别在哪里？</p>
+<p>第一个问题，没有任何约束、目标边界、资源条件、时间维度，也没有任何评估标准。AI 拿到这个问题，要么回避（"赚钱方式有很多种……"），要么开始胡乱建议（"你可以做自媒体、跨境电商、炒股……"）。它给出的任何答案，对你都没有意义，因为你自己都没想清楚自己在问什么。</p>
+<p>第二个问题，把目标（100 万收益）、资源（1000 万本金）、约束（3 年、生息资产）、判断维度（利弊、风险度）都说清楚了。这时候 AI 才能真正帮你工作——它可以列出国债、企业债、REITs、红利股、结构化产品等不同选项，对每个选项做收益、流动性、波动率、信用风险的对比。它的输出是可用的，因为你的问题是真实的。</p>
+<p>同样的逻辑，下面这些问题，全都是错的：</p>
+<ul>
+<li>我想做一个体验优秀的产品</li>
+<li>我想让成千上万的人不断使用我的产品</li>
+<li>我想做一个好看的视频</li>
+<li>我想让这个产品的商业模式闭环</li>
+</ul>
+<p>它们错不是因为不真诚，而是因为它们是"愿望"，不是"问题"。它们没有定义"优秀"是什么，"好看"是什么，"使用"是什么，"闭环"是什么。AI 不知道你审美的坐标系，不知道你产品的人群，不知道你商业的资源边界——它只会给你一份从互联网上加权平均出来的、看似全面、实则平庸的答案。</p>
+<p><strong>一个问题如果没有审美和约束，AI 给你的回答就一定没有审美和约束。</strong></p>
+<hr />
+<h2 id="_1">三、问对问题 → 学习与内化 → 继续问对问题<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>那怎么才能问对问题？</p>
+<p>答案不浪漫，但很真实：<strong>你得先学会。</strong></p>
+<p>你得先在某个领域里读过、做过、犯过错、被打过脸，建立起对"什么是好"的判断力——也就是审美。当你能分辨什么是平庸、什么是优秀、什么是糟糕但流量高、什么是冷门但深刻，你才有资格让 AI 替你做事。否则，AI 给你交上来的东西，你连看都看不懂，更别说判断它好不好。</p>
+<p>这里有一个被严重低估的事实：<strong>AI 不会替你建立审美。</strong></p>
+<p>AI 会让你执行得更快，但执行得越快，审美的缺失就暴露得越彻底。一个没有审美的人用 AI，是在用工业化的方式批量生产平庸。</p>
+<p>所以真正的工作流，是一个循环：</p>
+<blockquote>
+<p>你学习一个领域 → 建立审美 → 提出真正的问题 → AI 帮你执行 → 你审视结果，发现新的盲区 → 继续学习 → 提出更深的问题</p>
+</blockquote>
+<p>当你学到足够进行审美判断的知识时，才是让 AI 开始帮你解决问题的时候。</p>
+<p>在那之前，你应该让 AI 教你，而不是替你做。</p>
+<hr />
+<h2 id="_2">四、案例：做一条视频，从哪里开始？<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>我们用"做一条产品营销视频"这个事来走一遍。</p>
+<p>如果你直接对 AI 说："帮我写一条产品视频的脚本，要好看，要有传播力。"——你已经输了。</p>
+<p>正确的起点，是先把问题层层拆开：</p>
+<p><strong>A. 从目标出发，先想清楚视频的本质是什么。</strong></p>
+<p>营销视频不是艺术品，它的本质是 mass media——一次大规模的沟通。一旦你把它定义成"沟通"，所有的判断标准就变了：不是"美不美"，而是"通不通"。</p>
+<p><strong>B. 然后，了解你要沟通的对象。</strong></p>
+<p>你的目标用户是谁？他们在哪里？他们用什么样的语言？他们刷视频的耐心是 3 秒还是 30 秒？他们对什么有警惕，对什么有共鸣？没有这一步，所有创意都是自嗨。</p>
+<p><strong>C. 接着，建立产品自己的审美和价值观。</strong></p>
+<p>你的产品如果是一个人，他/她是什么气质？是冷的还是热的？是技术派还是生活派？是讲道理还是讲感觉？这件事不解决，视频做出来就会"哪儿都对，但哪儿都不像你"。</p>
+<p><strong>D. 最后，定义一个"好视频"的标准：</strong></p>
+<ul>
+<li>符合目标用户的沟通方式</li>
+<li>符合产品的价值观和审美</li>
+<li>开头 3 秒就抓住注意力</li>
+<li>具备"社交货币"——别人愿意转</li>
+<li>有趣、有用、共鸣、节奏</li>
+<li>数据不是唯一目标（病毒不等于品牌）</li>
+</ul>
+<p><strong>E. 这些问题都问对了，才开始写脚本。</strong></p>
+<p><strong>F. 脚本确定之后，剩下的——分镜、运镜、剪辑节奏、配乐选型、字幕样式、平台适配——才是 Agent 的事情。</strong></p>
+<p>注意这个顺序。前面所有"想"的事情，都是人在做。后面所有"做"的事情，才是 AI 在做。一旦顺序反了，AI 会非常高效地把你带进一个错误的方向。</p>
+<blockquote>
+<p><strong>补编示例 1 · 一条 15 秒的录音笔记广告</strong></p>
+<p><strong>产品经理</strong>　先别写口播。我们要给刚开完会、在地铁上补纪要的人看。他关了声音，手里只有一段 48 分钟的录音。什么画面能让他马上认出自己的麻烦？</p>
+<p><strong>Agent</strong>　开头给录音进度条一个特写。手指来回拖动，屏幕上弹出同事的消息：“周五谁交初稿来着？”</p>
+<p><strong>产品经理</strong>　这个开头留下。后面只演示一件事，搜“初稿”，点结果，回到那句原话。字幕要能看清人名和交付日期。删掉“彻底改变工作方式”。</p>
+<p><strong>怎么验收</strong>　关掉声音放一遍，问第一次看的人：“他在找什么？你会点哪里核实？”如果观众只记住了“能转文字”，就得重剪。</p>
+</blockquote>
+<hr />
+<h2 id="ai">五、人需要更多的手，AI 也需要更多的手<a class="headerlink" href="#ai" title="Permanent link">¶</a></h2>
+<p>人类文明的一大主线，是"延伸自己的手"。从石器、轮子、印刷机，到电脑、互联网、智能手机——每一次大跃迁，都是人类多长出了一双手。</p>
+<p>AI 也一样。</p>
+<p>一个孤立的语言模型，本质上是一颗很聪明的大脑，但没有手。它会想，但够不到东西。今天我们说的 "Agent"，本质上就是给这颗大脑配上手——能调用 API 的手，能搜索的手，能写文件的手，能执行代码的手，能远程操作浏览器的手。</p>
+<p>但请注意一个关键事实：</p>
+<p><strong>手不是 AI 自己长出来的，手是人赋予 AI 的。</strong></p>
+<p>你给它什么工具，它就有什么手。你给它接入数据库，它就能查；你给它接入设计软件，它就能改；你给它一个文档系统，它就能管理交付物。AI 的能力上限，很大程度上不在模型本身，而在于你愿意花多少心思去为它"造手"。</p>
+<p>这件事和前一节是一脉相承的：<strong>问对问题</strong>决定了 AI 往哪儿走，<strong>给对工具</strong>决定了 AI 能走多远。</p>
+<hr />
+<h2 id="ai_1">六、案例：当 AI 有了更多的手，它能做什么？<a class="headerlink" href="#ai_1" title="Permanent link">¶</a></h2>
+<p>回到刚才的视频项目。</p>
+<p>如果只是和 AI 聊天，它能给你写一个脚本。
+但如果你给它接入一系列工具——文件系统、调度系统、协作文档、参考素材库——它就不只是"给脚本"，而是能交付一份完整的 <strong>Production Plan</strong>：</p>
+<ul>
+<li>拆解每个镜头的画面描述、时长、运镜</li>
+<li>列出每场戏需要的演员、场地、道具</li>
+<li>估算拍摄周期、预算区间</li>
+<li>给出 A/B 两版备选方案</li>
+<li>标注每个决策背后的依据（呼应你之前定的"好视频标准"）</li>
+</ul>
+<p>这种交付物的密度，是单纯靠对话拿不到的。它需要 AI 有"手"去组织、检索、生成、校对、归档。</p>
+<p><strong>补编示例 2 · 把第四节的验收条件写进拍摄计划</strong></p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>画面和字幕</th>
+<th>现场检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 秒</td>
+<td>手机显示 48 分钟的录音，手指反复拖动。A 版叠加同事的提问，B 版先给提问再切到录音。</td>
+<td>第一眼能看清“周五谁交初稿”？</td>
+</tr>
+<tr>
+<td>3–7 秒</td>
+<td>输入“初稿”，搜索结果显示说话人和时间点。</td>
+<td>键盘有没有挡住第一条结果？</td>
+</tr>
+<tr>
+<td>7–12 秒</td>
+<td>点结果跳到 32:18。原句高亮，“小林，周五你交初稿。”</td>
+<td>跳转时间、字幕和录音是否对得上？</td>
+</tr>
+<tr>
+<td>12–15 秒</td>
+<td>切回会话，回复“小林，周五”。保留回到录音的入口。</td>
+<td>静音看完能否说出答案和核实办法？</td>
+</tr>
+</tbody>
+</table></div>
+<p>拍摄前准备一台手机、一段自录的模拟会议和一组虚构联系人。先录屏，再补拍手指拖进度条的镜头。预留半天完成两版粗剪，复用设备和场地，单列配音与素材授权费用。两版只换前三秒，分别找没看过的人试播，记录他们在哪一步看不懂。</p>
+<p>这件事的启示是：<strong>当你认真对待 AI 时，AI 才会认真对待你的问题。</strong> 给它工具、给它空间、给它上下文，它能交付的东西，会远远超出"聊天机器人"这个词带给你的预设。</p>
+<hr />
+<h2 id="_3">七、跳出框架——发现问题，优化架构<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>但即便如此，AI 仍然有一个根本的局限：<strong>它只会在你给的框架内思考。</strong></p>
+<p>这一点很容易被高估的"自主性"掩盖。Agent 是自主的，但它的自主是在框架内的自主。它会自主地选择路径、自主地调度工具、自主地纠错——但它不会自主地质疑"我是不是该走这条路"。</p>
+<p>人会。</p>
+<p>人撞了南墙会回头，会反问自己："我为什么要去那个方向？是不是我一开始就错了？"</p>
+<p>AI 不会主动这样想。它会一条路走到黑，越走越精细、越走越自洽，最后给你一个"完美执行了一个错误目标"的结果。</p>
+<p>这就是为什么——<strong>框架的设定权，必须始终在人手里。</strong></p>
+<p>不仅设定，还要不断地跳出来，重审，调整。</p>
+<hr />
+<h2 id="ai_2">八、案例：AI 是头痛医头的高手，人才是看整体的医生<a class="headerlink" href="#ai_2" title="Permanent link">¶</a></h2>
+<p>举个具体的例子。</p>
+<p>你在做一个产品，发现页面加载慢。你告诉 AI："页面慢，帮我优化。"AI 会非常专业地：压缩图片、合并请求、加 CDN、用懒加载、做代码分包……</p>
+<p>它每一步都做得对。但它不会问你：</p>
+<ul>
+<li>这个页面真的需要存在吗？</li>
+<li>用户进入这个页面的路径，是不是本身就有问题？</li>
+<li>也许慢不是因为代码，而是因为这个页面承担了它不该承担的功能？</li>
+<li>如果重新设计信息架构，这个页面是不是可以消失？</li>
+</ul>
+<p><strong>AI 解决问题的方式是典型的头痛医头、脚痛医脚。你告诉它什么问题，它就修什么问题，但它不会更新整体架构。</strong></p>
+<p>更新整体架构这件事，需要的是从"问题"升维到"为什么有这个问题"。需要的是先承认"我可能问错了"。需要的是审美和判断力——这些都是人的工作。</p>
+<blockquote>
+<p><strong>补编示例 3 · 那个慢页面要留吗？</strong></p>
+<p><strong>产品经理</strong>　从搜索结果点进去，要等整场会议的逐字稿加载完，才能听到那句话。先把加载时间砍掉一半吧。</p>
+<p><strong>Agent</strong>　可以把逐字稿分页，优先加载命中段落。先测首屏耗时。</p>
+<p><strong>产品经理</strong>　等一下。用户点结果是为了核实一句话。他为什么得先打开整篇逐字稿？</p>
+<p><strong>Agent</strong>　可以在搜索结果里直接播放命中位置前后几秒，旁边保留“查看全文”。我会对照两条路径，记录从点击到听到原话的时间，并让试用者说出负责人和日期。</p>
+<p>这里换掉了验收标准。即使详情页加载很快，用户听错了交付日期，任务依然失败。</p>
+</blockquote>
+<p>总结来说：<strong>任何低维度的复杂问题，本质上都是高维度的复杂问题。</strong></p>
+<p>人与 AI 的互补，恰恰在于人可以<strong>主动提升维度</strong>。</p>
+<p>比如：当我们要解决一个问题的时候，AI 的解决方案，一定是"具体怎么解决"——给步骤、给方法、给方案。而人可以反过来问的是："我们为什么要解决这个问题？这个问题如果不存在会怎样？这个问题背后那个真正的问题是什么？"</p>
+<p>举一个更具体的例子：</p>
+<blockquote>
+<p>团队抱怨"周会效率低"。</p>
+<p>AI 的方案：限定时长、提前发议程、轮流主持、用站会形式、引入会议助手……每一条都对。</p>
+<p>人的视角：我们为什么需要这场周会？它解决的是同步信息的问题，还是决策的问题，还是情感连接的问题？如果是同步信息——为什么不用文档异步？如果是决策——为什么决策没法在更小的圈子里发生？如果是情感连接——那何必每周开会，不如一起吃顿饭。</p>
+<p>AI 让会开得更快，人让会消失。</p>
+</blockquote>
+<p>升维，是人在协作中最独特、也最难被替代的价值。</p>
+<hr />
+<h2 id="_4">九、结语：决定文章质量的，从来不是纸和笔<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p>很多人把 AI 的进步，理解为"工具的升级"，于是焦虑自己是不是要被替代。</p>
+<p>但工具从来不是关键。<strong>决定一篇文章质量的，从来就不是纸和笔，而是背后的思想、审美，和再在背后的生活体会。</strong></p>
+<p>AI 把笔从普通笔升级成了智能笔，但写什么，仍然是握笔的人决定的。</p>
+<p>如果你想真正用好 Agent 时代的 AI，反过来才是答案——你要做的不是"学习更多 prompt 技巧"，而是回到那个永恒的功课：</p>
+<p><strong>A. 问对问题</strong> —— 把愿望翻译成问题，把问题翻译成有约束、有目标、有判断维度的工作输入。</p>
+<p><strong>B. 给对工具和空间</strong> —— 不要让 AI 在贫瘠的环境里干活。给它上下文、给它工具、给它判断的依据，它会回报你十倍的质量。</p>
+<p><strong>C. 跳出框架不断调整</strong> —— 不要被 AI 的执行力催眠。它越是自主，你越要时常停下来问自己：方向对不对？是不是该掉头？是不是这个问题根本就不该存在？</p>
+<p>Agent 的时代，不是"AI 替代人"的时代，而是"人因为 AI 而必须更像人"的时代。</p>
+<p>更有判断力，更有审美，更愿意停下来想一想——</p>
+<p>这些一直是稀缺的事情，未来只会更稀缺。</p>
+<p>Human as foundation. 一切从这里开始。</p>
+</main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('ep1-theme');
+  if(saved) root.setAttribute('data-theme',saved);
+  function currentTheme(){
+    return root.getAttribute('data-theme')
+      || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  }
+  document.getElementById('theme-btn').addEventListener('click',function(){
+    var next=currentTheme()==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    localStorage.setItem('ep1-theme',next);
+    this.textContent=next==='dark'?'☀ 亮色':'☾ 暗色';
+  });
+  document.getElementById('theme-btn').textContent=currentTheme()==='dark'?'☀ 亮色':'☾ 暗色';
+
+  var sb=document.querySelector('.sidebar');
+  var mb=document.getElementById('menu-btn');
+  mb.addEventListener('click',function(){sb.classList.toggle('open')});
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click',function(){if(innerWidth<=1080)sb.classList.remove('open')});
+  });
+
+  // scroll progress
+  var bar=document.querySelector('.progress');
+  // scroll spy
+  var links={},heads=[];
+  document.querySelectorAll('.toc a').forEach(function(a){
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    var el=document.getElementById(id);
+    if(el){links[id]=a;heads.push(el);}
+  });
+  var ticking=false;
+  function onScroll(){
+    if(ticking)return; ticking=true;
+    requestAnimationFrame(function(){
+      var h=document.documentElement;
+      bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+      var cur=null;
+      for(var i=0;i<heads.length;i++){
+        if(heads[i].getBoundingClientRect().top<=120) cur=heads[i]; else break;
+      }
+      for(var k in links) links[k].classList.remove('active');
+      if(cur&&links[cur.id]){
+        var a=links[cur.id]; a.classList.add('active');
+        var r=a.getBoundingClientRect(), sr=sb.getBoundingClientRect();
+        if(r.top<sr.top+40||r.bottom>sr.bottom-40) a.scrollIntoView({block:'center'});
+      }
+      ticking=false;
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
